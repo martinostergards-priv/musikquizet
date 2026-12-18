@@ -4,7 +4,9 @@ Ett Hitster-inspirerat musikquiz för en telefon. Spelet använder Deezers ljudk
 
 ## Filer
 - `index.html`: själva spelet. Öppna den i webbläsaren.
-- `latar.js`: låtlistan med artist, titel, originalår och kategorier. Den måste ligga i samma mapp som index.html.
+- `latar.js`: låtlistan med artist, titel, originalår och taggar. Den måste ligga i samma mapp som index.html.
+- `deezer.js`: sökningen hos Deezer, som används av både spelet och kontrollsidan.
+- `kontroll.html`: kontrollsidan som söker varje låt hos Deezer och listar dem som saknas.
 - `kategorier.json`: används inte längre. Kategorierna finns nu i index.html och latar.js.
 
 ## Regler
@@ -14,24 +16,50 @@ Ett Hitster-inspirerat musikquiz för en telefon. Spelet använder Deezers ljudk
 - Först till 5, 8 eller 10 kort vinner.
 - Bonuspoäng (väljs på startsidan): 1 för exakt rätt år, 1 för rätt artist och 1 för rätt låttitel. Artist och titel gissar man högt, och efter svaret svarar man Ja eller Nej på om man hade rätt. Bonuspoängen avgör inte vem som vinner.
 
-## Barnläge
+## Familjespel
 Välj ålder bredvid namnet: 0–17 år eller Vuxen (förvalt).
-- Upp till 6 år: gissa låttiteln. Bara barnlåtar.
-- 7–9 år: gissa låttiteln, rätt artist ger 1 bonuspoäng. Barnlåtar och kända hits.
+Är någon 17 år eller yngre blir det familjespel: ingen gissar årtal, alla gissar låttitel och artist.
+- 0–6 år: rätt låttitel ger kortet. Barnlåtar och Mello.
+- 7–9 år: rätt låttitel ger kortet, rätt artist ger 1 bonuspoäng. Barnlåtar, Mello och kända hits.
 - 10–12 år: både låttitel och artist måste vara rätt. Kända hits.
-- 13–17 år och Vuxen: gissa årtal.
-Under Inställningar väljer man hur barn svarar: Fyra alternativ (standard) eller Säga högt (tryck Visa svaret och svara Ja eller Nej). Med fyra alternativ får äldre barn ibland en annan låt av samma artist som lurigt alternativ. Barnens kort visas utan årtal. Alla tävlar om samma antal kort.
+- 13–17 år: både låttitel och artist måste vara rätt. Nyare och kända låtar.
+- Vuxna: både låttitel och artist måste vara rätt. Alla låtar i kategorin.
+I familjespel visas bara kategorierna Helt blandad, Mello, Partyhits, Sommarhits, Film och TV, Svensk pop, Pop och Jul. Instrumentala låtar spelas inte i familjespel. Låtarna följer vald kategori.
+Svarssätt väljs på startsidan: Fyra alternativ eller Säga högt (tryck Visa svaret och svara Ja eller Nej).
+Bara vuxna: man gissar årtal och placerar i sin tidslinje som vanligt.
+
+## Kategorier
+- Helt blandad
+- Årtionden: 60-talet, 70-talet, 80-talet, 90-talet, 00-talet, 10-talet, 20-talet (räknas fram ur årtalet)
+- Svenskt: Svensk pop, Svenska klassiker, Mello, Schlagerparty (schlager + Mello)
+- Stämning och sammanhang: Partyhits, Sommarhits, Guilty pleasures, Ballader, Film och TV, One-hit wonders, Jul (visas bara i november och december)
+- Genre: Pop, Rock, Hiphop och R&B
+Kategorier med färre än 40 låtar visas inte.
+
+## Kändhet och svårighet
+Varje låt har k3 (nästan alla kan den), k2 (känd) eller k1 (mindre känd).
+- Vuxna (bara vuxna): alla låtar. Proffs-läget under Inställningar ger k1–k2.
+- Vuxna i familjespel och 13–17 år: k2–k3.
+- 10–12 år: k3. 7–9 år: barnlåtar och k3. 0–6 år: barnlåtar.
+
+## Kontrollsidan
+Öppna `kontroll.html` (länk finns under Inställningar). Den söker efter alla låtar hos Deezer, ungefär 7 minuter. Låtar som saknas sparas i webbläsaren och spelet hoppar över dem. Med Kopiera listan kan listan klistras in i chatten för att rättas.
+Obs: resultatet sparas per webbläsare och adress. Kör sidan på samma adress som du spelar på (t.ex. GitHub Pages i telefonen).
+
+## Spellägen
+- Mot varandra: först till 5, 8 eller 10 kort. Yngre behöver färre kort: 13–17 år 9 av 10, 7–12 år 7 av 10, 0–6 år 5 av 10.
+- Tillsammans (familjen mot musiken): alla korten räknas ihop. Når ni målet (10, 15 eller 20 kort) innan ni har gjort 5 fel vinner ni. Ingen bonuspoäng i det här läget.
 
 ## Publicera på GitHub Pages
-Ladda upp `index.html`, `latar.js`, `manifest.webmanifest`, `favicon.png` och `icon-*.png` till samma mapp i repot. På iPhone: öppna sidan i Safari, tryck Dela och Lägg till på hemskärmen, så får spelet appikonen. Sidan blir offentlig, så sprid inte länken utanför familjen och vännerna (Deezers villkor gäller privat bruk).
+Ladda upp `index.html`, `latar.js`, `deezer.js`, `kontroll.html`, `manifest.webmanifest`, `favicon.png` och `icon-*.png` till samma mapp i repot. På iPhone: öppna sidan i Safari, tryck Dela och Lägg till på hemskärmen, så får spelet appikonen. Sidan blir offentlig, så sprid inte länken utanför familjen och vännerna (Deezers villkor gäller privat bruk).
 
 ## Så fungerar slumpen
 Spelet kommer ihåg vilka låtar som har spelats (i webbläsarens lagring). Låtar som aldrig har spelats väljs alltid först. När alla i en kategori har spelats väljs låtar slumpvis bland dem som spelades för längst sedan. Historiken kan nollställas under Inställningar på startsidan.
 
 ## Lägga till låtar
-Lägg till en rad i `latar.js`: `["Artist", "Titel", år, "taggar"]`.
-Taggar: p = pop, k = svensk klassiker, s = svensk pop, o = one-hit wonder, b = barnlåt, e = extra känd (används för barn 7–12 år).
-Låtar som bara har taggen b (t.ex. Disney) spelas inte för vuxna.
+Lägg till en rad i `latar.js`: `["Artist", "Titel", år, "taggar"]`, t.ex. `["ABBA", "Waterloo", 1974, "pop svpop mello schlager k3"]`.
+Taggar skrivs med mellanslag, t.ex. "pop party k3". Se listan överst i latar.js.
+Låtar som bara har taggen barn spelas inte för vuxna.
 
 ## Låtlistan
-849 låtar (december 2026), varav 59 barnlåtar och 110 extra kända: Svenska klassiker 184, Svensk pop 257, One-hit wonders 181, Pop 431, År 2000 och framåt 291, År 2000 och bakåt 536.
+1 976 låtar (december 2026). Ungefär 120 kB, och GitHub Pages skickar den komprimerad (ungefär 36 kB).

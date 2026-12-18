@@ -93,6 +93,9 @@
   .kat { text-align: left; padding: 16px 14px; min-height: 64px; border-radius: 14px; background: var(--yta2); border: 2px solid transparent; font-weight: 700; line-height: 1.2; }
   .kat.vald { border-color: var(--accent); background: #3a1f3f; }
   .kat.bred { grid-column: span 2; }
+  .katrubrik { color: var(--dim); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin: 14px 0 8px; }
+  .kategorier.artionden { grid-template-columns: repeat(4, 1fr); }
+  .kat.liten { min-height: 50px; padding: 10px 2px; text-align: center; font-size: 0.92rem; white-space: nowrap; }
 
   .segment { display: flex; gap: 8px; }
   .segment button { flex: 1; min-height: 56px; border-radius: 12px; background: var(--yta2); border: 2px solid transparent; font-weight: 800; font-size: 1.1rem; }
@@ -202,6 +205,15 @@
   .alternativ button .markering { float: right; font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin-left: 8px; }
   .fraga-rubrik { font-size: 1.2rem; font-weight: 800; margin-top: 16px; }
   .resultat.barn { background: var(--yta2); border: 1px solid var(--kant); }
+  .lagmatare { background: var(--yta); border: 1px solid var(--kant); border-radius: 18px; padding: 12px 14px; margin-bottom: 12px; }
+  .lagrad { display: flex; justify-content: space-between; align-items: center; font-size: 0.95rem; color: var(--dim); }
+  .lagrad b { color: var(--text); font-size: 1.05rem; }
+  .lagbar { height: 12px; border-radius: 6px; background: var(--yta2); overflow: hidden; margin: 8px 0 10px; }
+  .lagbar div { height: 100%; background: linear-gradient(90deg, var(--gron), var(--gul)); border-radius: 6px; transition: width 0.4s; }
+  .felprickar { display: flex; gap: 6px; }
+  .felprickar span { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px -2px var(--accent); }
+  .felprickar span.anvand { background: var(--yta2); box-shadow: inset 0 0 0 2px var(--kant); }
+  .malnot { color: var(--dim); font-size: 0.9rem; margin: 10px 0 0; line-height: 1.4; }
   .botten { margin-top: 16px; display: grid; gap: 8px; }
   .centrera { text-align: center; }
 
@@ -215,6 +227,58 @@
   .stallning th { color: var(--dim); font-weight: 600; font-size: 0.85rem; }
   .stallning td:first-child, .stallning th:first-child { text-align: left; }
   .stallning tr.etta td { color: var(--gul); font-weight: 800; }
+
+  /* Kompakt spelvy anpassad för iPhone 14 (390 × 844) */
+  main { padding-top: max(10px, env(safe-area-inset-top)); }
+  .panel { padding: 13px; margin-bottom: 10px; }
+  .knapp { min-height: 56px; padding: 12px; font-size: 1.15rem; }
+  .topp { margin-bottom: 6px; }
+  .topp .kattext { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .toppknappar { display: flex; flex: none; }
+  .toppknappar button { padding: 8px 0 8px 16px; color: var(--dim); font-size: 0.95rem; }
+  .poang { margin: 0 -16px 8px; padding: 0 16px; gap: 5px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .poang::-webkit-scrollbar { display: none; }
+  .chip { padding: 5px 10px; font-size: 0.9rem; flex: none; white-space: nowrap; }
+  .spelbar { display: flex; align-items: center; gap: 12px; padding: 10px 12px; }
+  .spelbar .vinyl { width: 62px; height: 62px; }
+  .spelbar .vinyl::after { inset: 20px; }
+  .spelbar .vinyl .hal { inset: 28px; }
+  .spelbar .vinyl img { inset: 0; width: 62px; height: 62px; }
+  .spelbar .mitt { flex: 1; min-width: 0; }
+  .spelbar .tur { font-size: 1.55rem; margin: 0; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: none; letter-spacing: -0.02em; color: var(--text); }
+  .spelbar .progress { margin-top: 8px; }
+  .spelbar .tid { margin-top: 4px; align-items: center; }
+  .spelbar .omstart { margin: 0; padding: 2px 6px; font-size: 0.85rem; }
+  .spelbar .spela { width: 66px; height: 66px; }
+  .status { margin: 0 0 10px; text-align: center; }
+  .display { gap: 7px; margin-bottom: 4px; }
+  .display span { width: 58px; height: 60px; font-size: 2.2rem; border-radius: 12px; }
+  .tips { margin: 2px 0 8px; font-size: 0.92rem; min-height: 1.3em; }
+  .knappsats { gap: 6px; margin-bottom: 8px; }
+  .knappsats button { min-height: 52px; font-size: 1.75rem; border-radius: 14px; }
+  .resultat { margin-top: 0; padding: 10px 12px; }
+  .resultat img { width: 58px; height: 58px; }
+  .resultat .ar { font-size: 1.9rem; }
+  .resultat .titel { font-size: 1.05rem; }
+  .resultat .gissat { margin-top: 3px; }
+  .exakt { margin-top: 8px; padding: 8px; }
+  .bonusfragor { margin-top: 10px; }
+  .bonusfragor .valrad + .valrad { margin-top: 10px; }
+  .bonusfragor .valrad .fragetext { font-size: 1rem; margin-bottom: 6px; }
+  .bonusfragor .segment button { min-height: 48px; }
+  .domtext { margin-top: 8px; padding: 9px; font-size: 1rem; }
+  .botten { margin-top: 0; margin-bottom: 10px; }
+  .barnstatus { font-size: 0.95rem; margin: 0 0 8px; color: var(--dim); font-weight: 600; }
+  .fraga-rubrik { font-size: 1.1rem; margin-top: 12px; }
+  .alternativ { grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
+  .alternativ button { min-height: 54px; padding: 8px 10px; font-size: 1rem; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .alternativ button .markering { float: none; margin: 0 0 2px; font-size: 0.72rem; }
+  .lagmatare { padding: 8px 12px; margin-bottom: 8px; }
+  .lagbar { height: 10px; margin: 6px 0; }
+  .kort { padding: 8px 12px; }
+  .logo { margin: 4px 0 16px; }
+  .logo img { width: 80px; height: 80px; border-radius: 18px; margin-bottom: 6px; }
+  .logo h1 { font-size: 2.1rem; }
 </style>
 </head>
 <body>
@@ -222,6 +286,7 @@
 <audio id="ljud" preload="auto" playsinline></audio>
 
 <script src="latar.js"></script>
+<script src="deezer.js"></script>
 <script>
 (function () {
   'use strict';
@@ -230,20 +295,48 @@
   const ljud = document.getElementById('ljud');
 
   // ---------- Data ----------
-  const LATAR = (window.LATAR || []).map(([artist, titel, ar, taggar]) => ({
-    id: artist + '|' + titel, artist, titel, ar, taggar: taggar || ''
-  }));
+  const LATAR = (window.LATAR || []).map(([artist, titel, ar, taggar]) => {
+    const tg = new Set(String(taggar || '').split(/\s+/).filter(Boolean));
+    return { id: artist + '|' + titel, artist, titel, ar, tg, kand: tg.has('k3') ? 3 : tg.has('k1') ? 1 : 2 };
+  });
+  const harTagg = (l, t) => l.tg.has(t);
+  const decennium = (fran, till) => l => l.ar >= fran && l.ar <= till;
+  const arJulsasong = () => { const m = new Date().getMonth(); return m === 10 || m === 11; };
 
+  // grupp styr var kategorin visas på startsidan
   const KATEGORIER = [
-    { id: 'framat',    namn: 'År 2000 och framåt', filter: l => l.ar >= 2000 },
-    { id: 'bakat',     namn: 'År 2000 och bakåt',  filter: l => l.ar <= 2000 },
-    { id: 'pop',       namn: 'Pop',                filter: l => l.taggar.includes('p') },
-    { id: 'klassiker', namn: 'Svenska klassiker',  filter: l => l.taggar.includes('k') },
-    { id: 'svpop',     namn: 'Svensk pop',         filter: l => l.taggar.includes('s') },
-    { id: 'ohw',       namn: 'One-hit wonders',    filter: l => l.taggar.includes('o') },
-    { id: 'blandad',   namn: 'Helt blandad',       filter: () => true }
+    { id: 'blandad',   grupp: 'blandat',  namn: 'Helt blandad',     filter: () => true },
+    { id: 'dec60',     grupp: 'tid',      namn: '60-talet',         filter: decennium(1960, 1969) },
+    { id: 'dec70',     grupp: 'tid',      namn: '70-talet',         filter: decennium(1970, 1979) },
+    { id: 'dec80',     grupp: 'tid',      namn: '80-talet',         filter: decennium(1980, 1989) },
+    { id: 'dec90',     grupp: 'tid',      namn: '90-talet',         filter: decennium(1990, 1999) },
+    { id: 'dec00',     grupp: 'tid',      namn: '00-talet',         filter: decennium(2000, 2009) },
+    { id: 'dec10',     grupp: 'tid',      namn: '10-talet',         filter: decennium(2010, 2019) },
+    { id: 'dec20',     grupp: 'tid',      namn: '20-talet',         filter: decennium(2020, 2099) },
+    { id: 'svpop',     grupp: 'svenskt',  namn: 'Svensk pop',       filter: l => harTagg(l, 'svpop') },
+    { id: 'klassiker', grupp: 'svenskt',  namn: 'Svenska klassiker', filter: l => harTagg(l, 'klassiker') },
+    { id: 'mello',     grupp: 'svenskt',  namn: 'Mello',            filter: l => harTagg(l, 'mello') },
+    { id: 'schlager',  grupp: 'svenskt',  namn: 'Schlagerparty',    filter: l => harTagg(l, 'schlager') || harTagg(l, 'mello') },
+    { id: 'party',     grupp: 'stamning', namn: 'Partyhits',        filter: l => harTagg(l, 'party') },
+    { id: 'sommar',    grupp: 'stamning', namn: 'Sommarhits',       filter: l => harTagg(l, 'sommar') },
+    { id: 'guilty',    grupp: 'stamning', namn: 'Guilty pleasures', filter: l => harTagg(l, 'guilty') },
+    { id: 'ballad',    grupp: 'stamning', namn: 'Ballader',         filter: l => harTagg(l, 'ballad') },
+    { id: 'film',      grupp: 'stamning', namn: 'Film och TV',      filter: l => harTagg(l, 'film') },
+    { id: 'ohw',       grupp: 'stamning', namn: 'One-hit wonders',  filter: l => harTagg(l, 'ohw') },
+    { id: 'jul',       grupp: 'stamning', namn: 'Jul',              filter: l => harTagg(l, 'jul'), sasong: arJulsasong },
+    { id: 'pop',       grupp: 'genre',    namn: 'Pop',              filter: l => harTagg(l, 'pop') },
+    { id: 'rock',      grupp: 'genre',    namn: 'Rock',             filter: l => harTagg(l, 'rock') },
+    { id: 'hiphop',    grupp: 'genre',    namn: 'Hiphop och R&B',   filter: l => harTagg(l, 'hiphop') }
   ];
+  const GRUPPER = [['blandat', ''], ['tid', 'Årtionden'], ['svenskt', 'Svenskt'], ['stamning', 'Stämning och sammanhang'], ['genre', 'Genre']];
+  const MIN_KAT = 40; // kategorier med färre låtar visas inte
   const MAL_VAL = [5, 8, 10];
+  const MAL_TILLS = [10, 15, 20];
+  const FEL_TILLATNA = 5;
+  // Barn behöver färre kort för att vinna när man spelar mot varandra
+  const malForNiva = (mal, niva) => niva === 'liten' ? Math.max(2, Math.round(mal * 0.5))
+    : niva === 'mellan' || niva === 'stor' ? Math.max(3, Math.round(mal * 0.7))
+    : niva === 'ung' ? Math.max(3, Math.round(mal * 0.85)) : mal;
   const MIN_AR = 1900;
   const MAX_AR = new Date().getFullYear();
 
@@ -268,42 +361,69 @@
   // ---------- Hjälpfunktioner ----------
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   function blanda(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-  const kategori = id => KATEGORIER.find(k => k.id === id) || KATEGORIER[KATEGORIER.length - 1];
+  const kategori = id => KATEGORIER.find(k => k.id === id) || KATEGORIER[0];
   const pool = id => LATAR.filter(kategori(id).filter);
-  const harTagg = (l, t) => l.taggar.includes(t);
-  const baraBarn = l => harTagg(l, 'b') && !/[pksoe]/.test(l.taggar);
+  // Låtar som bara passar barn (t.ex. Baby Shark) spelas inte för vuxna
+  const VUXENTAGGAR = ['pop', 'rock', 'hiphop', 'dans', 'ballad', 'svpop', 'klassiker', 'mello', 'schlager', 'party', 'sommar', 'guilty', 'film', 'jul', 'ohw'];
+  const baraBarn = l => harTagg(l, 'barn') && !VUXENTAGGAR.some(t => harTagg(l, t));
 
   // Nivåer efter ålder. Barn gissar låttitel (och artist), vuxna gissar årtal.
   const NIVAER = {
-    liten:  { text: 'Barn upp till 6 år: gissa vad låten heter. Barnlåtar.' },
-    mellan: { text: 'Barn 7–9 år: gissa låttitel, artist ger bonuspoäng. Barnlåtar och kända hits.' },
-    stor:   { text: 'Barn 10–12 år: både låttitel och artist måste vara rätt. Kända hits.' },
+    liten:  { text: '0–6 år: gissa vad låten heter. Barnlåtar och Mello.' },
+    mellan: { text: '7–9 år: gissa låttitel, artist ger bonuspoäng. Barnlåtar, Mello och kända hits.' },
+    stor:   { text: '10–12 år: både låttitel och artist måste vara rätt. Kända hits.' },
+    ung:    { text: '13–17 år: både låttitel och artist måste vara rätt. Nyare och kända låtar.' },
     vuxen:  { text: 'Vuxen: gissa årtal.' }
   };
+  // Familjespel: någon är 0–17 år. Då gissar alla låttitel och artist, ingen gissar årtal.
+  const FAMILJ_KAT = ['blandad', 'mello', 'party', 'sommar', 'film', 'svpop', 'pop', 'jul'];
+  const arFamilj = alderLista => alderLista.some(a => nivaFor(a) !== 'vuxen');
+  const synligKategori = (k, familj) => (!familj || FAMILJ_KAT.includes(k.id)) && (!k.sasong || k.sasong())
+    && (k.id === 'blandad' || pool(k.id).filter(l => !baraBarn(l)).length >= MIN_KAT);
+  const effektivKategori = (katId, familj) => { const k = KATEGORIER.find(x => x.id === katId); return k && synligKategori(k, familj) ? katId : 'blandad'; };
   function nivaFor(alder) {
     const a = parseInt(alder, 10);
     if (!(a >= 0)) return 'vuxen';
     if (a <= 6) return 'liten';
     if (a <= 9) return 'mellan';
     if (a <= 12) return 'stor';
+    if (a <= 17) return 'ung';
     return 'vuxen';
   }
-  // 13–17 år spelar som vuxna men får en egen text
-  const nivaText = alder => { const a = parseInt(alder, 10); return a >= 13 && a <= 17 ? '13–17 år: gissa årtal, som vuxna.' : NIVAER[nivaFor(alder)].text; };
-  const arBarn = sp => sp && sp.niva && sp.niva !== 'vuxen';
-  function poolFor(katId, niva) {
-    const kat = pool(katId);
-    if (niva === 'vuxen') return kat.filter(l => !baraBarn(l));
-    const barn = LATAR.filter(l => harTagg(l, 'b'));
-    const kandaKat = kat.filter(l => harTagg(l, 'e'));
-    const kanda = kandaKat.length >= 15 ? kandaKat : LATAR.filter(l => harTagg(l, 'e'));
+  const nivaText = (alder, familj) => nivaFor(alder) === 'vuxen' && familj
+    ? 'Vuxen: både låttitel och artist måste vara rätt.' : NIVAER[nivaFor(alder)].text;
+  // Gissar spelaren titel/artist (familjespel) i stället för årtal?
+  const arBarn = sp => !!(spel && spel.familj) || !!(sp && sp.niva && sp.niva !== 'vuxen');
+  // Vilka låtar en spelare kan få. Kändhet (k1–k3) styr svårigheten.
+  function poolFor(katId, niva, familj, proffs) {
+    // Instrumentala låtar spelas bara när vuxna gissar årtal
+    const utanInstr = niva !== 'vuxen' || familj;
+    const kat = pool(katId).filter(l => !(utanInstr && harTagg(l, 'instr')));
+    const minst = (lista, reserv) => lista.length >= 15 ? lista : reserv;
+    const vuxen = kat.filter(l => !baraBarn(l));
+    if (niva === 'vuxen') {
+      if (familj) return minst(vuxen.filter(l => l.kand >= 2), vuxen);
+      if (proffs) return minst(vuxen.filter(l => l.kand <= 2), vuxen);
+      return vuxen;
+    }
+    const allaBarn = LATAR.filter(l => harTagg(l, 'barn') && !harTagg(l, 'instr'));
+    const allaKanda = LATAR.filter(l => l.kand === 3 && !harTagg(l, 'instr'));
+    const barn = minst(kat.filter(l => harTagg(l, 'barn')), allaBarn);
+    const kanda = minst(kat.filter(l => l.kand === 3), allaKanda);
     if (niva === 'liten') return barn;
     if (niva === 'mellan') return Array.from(new Set(barn.concat(kanda)));
-    return kanda.filter(l => !baraBarn(l));
+    if (niva === 'ung') {
+      const nyare = vuxen.filter(l => l.kand === 3 || (l.kand === 2 && l.ar >= 2000));
+      return minst(nyare, kanda.filter(l => !baraBarn(l)));
+    }
+    return minst(kanda.filter(l => !baraBarn(l)), allaKanda.filter(l => !baraBarn(l)));
   }
   const genitiv = n => /[sxz]$/i.test(n) ? n : n + 's';
   const tidText = s => { s = Math.max(0, Math.floor(s || 0)); return '0:' + String(s).padStart(2, '0'); };
-  const bonusPa = s => s.gissaLat || s.bonusAr || s.spelare.some(p => p.niva === 'mellan');
+  const tillsammans = s => s && s.lage === 'tillsammans';
+  const bonusPa = s => !tillsammans(s) && (s.familj ? s.spelare.some(p => p.niva === 'mellan') : (s.gissaLat || s.bonusAr));
+  const malFor = sp => malForNiva(spel.mal, sp.niva || 'vuxen');
+  const totalKort = () => spel.spelare.reduce((n, p) => n + p.kort.length, 0);
   function farg(ar) {
     const t = Math.min(1, Math.max(0, (ar - 1955) / 70));
     const hue = Math.round(265 - t * 245);
@@ -317,7 +437,7 @@
   function valjLat(spel, uteslut) {
     const anvanda = new Set(spel.anvanda);
     const sp = spel.spelare[spel.tur];
-    const kandidater = poolFor(spel.kategori, (sp && sp.niva) || 'vuxen').filter(l => !anvanda.has(l.id) && !uteslut.has(l.id));
+    const kandidater = poolFor(spel.kategori, (sp && sp.niva) || 'vuxen', spel.familj, spel.proffs).filter(l => !anvanda.has(l.id) && !uteslut.has(l.id));
     if (!kandidater.length) return null;
     const ospelade = kandidater.filter(l => !historik[l.id]);
     if (ospelade.length) return ospelade[Math.floor(Math.random() * ospelade.length)];
@@ -326,66 +446,14 @@
     return urval[Math.floor(Math.random() * urval.length)];
   }
 
-  // ---------- Deezer (JSONP, eftersom API:et saknar CORS) ----------
-  let jsonpRaknare = 0;
-  function jsonp(url) {
-    return new Promise((resolve, reject) => {
-      const namn = '__dz' + (++jsonpRaknare) + '_' + Date.now();
-      const skript = document.createElement('script');
-      const timer = setTimeout(() => { stada(); reject(new Error('timeout')); }, 10000);
-      function stada() { clearTimeout(timer); window[namn] = function () {}; skript.remove(); }
-      window[namn] = data => { stada(); resolve(data); };
-      skript.onerror = () => { stada(); reject(new Error('natverk')); };
-      skript.src = url + (url.includes('?') ? '&' : '?') + 'output=jsonp&callback=' + namn;
-      document.head.appendChild(skript);
-    });
-  }
-
+  // ---------- Deezer: se deezer.js ----------
+  const hittaPaDeezer = lat => window.MQDeezer.hitta(lat);
   const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
-  const huvudartist = a => a.split(/\s+(?:feat\.?|ft\.?)\s+/i)[0];
   const rensaTitel = t => t.replace(/\s*\(.*?\)\s*/g, ' ').trim();
-  const STRAFFORD = ['karaoke', 'instrumental', 'cover', 'tribute', 'remix', 'live', 'acoustic', 'originally', 'famous', 'version by'];
-
-  function poang(tr, lat) {
-    if (!tr || !tr.preview || !tr.artist) return -1;
-    const a = norm(tr.artist.name), qa = norm(huvudartist(lat.artist));
-    const t = norm(tr.title), qtHel = norm(lat.titel), qt = norm(rensaTitel(lat.titel)) || qtHel;
-    let p = 0;
-    if (a === qa) p += 50;
-    else if (a.includes(qa) || qa.includes(a)) p += 35;
-    else {
-      const ord = qa.split(' ').filter(w => w.length > 2);
-      if (ord.length && ord.some(w => a.split(' ').includes(w))) p += 15; else return -1;
-    }
-    if (t === qt || t === qtHel) p += 40;
-    else if (t.startsWith(qt) || t.includes(qt)) p += 28;
-    else return -1;
-    for (const ord of STRAFFORD) {
-      if ((' ' + t + ' ').includes(' ' + ord + ' ') && !(' ' + qtHel + ' ').includes(' ' + ord + ' ')) p -= 30;
-    }
-    p += Math.min(8, (tr.rank || 0) / 100000);
-    return p;
-  }
-
-  async function hittaPaDeezer(lat) {
-    const artist = huvudartist(lat.artist), titel = rensaTitel(lat.titel) || lat.titel;
-    const fragor = ['artist:"' + artist + '" track:"' + titel + '"', artist + ' ' + titel];
-    let natverksfel = 0;
-    for (const q of fragor) {
-      try {
-        const d = await jsonp('https://api.deezer.com/search?limit=15&q=' + encodeURIComponent(q));
-        let bast = null, bastP = 0;
-        for (const tr of (d && d.data) || []) { const p = poang(tr, lat); if (p > bastP) { bastP = p; bast = tr; } }
-        if (bast) return { preview: bast.preview, omslag: (bast.album && (bast.album.cover_medium || bast.album.cover)) || '' };
-      } catch (e) { natverksfel++; }
-    }
-    if (natverksfel === fragor.length) throw new Error('natverk');
-    return null;
-  }
 
   // ---------- Tillstånd ----------
-  const inst = Object.assign({ namn: ['', ''], alder: [], kategori: 'blandad', mal: 10, gissaLat: true, bonusAr: true, barnSvar: 'alternativ' }, lagring.hamta(N_INST, {}));
+  const inst = Object.assign({ namn: ['', ''], alder: [], kategori: 'blandad', mal: 10, gissaLat: true, bonusAr: true, barnSvar: 'alternativ', lage: 'mot', malTills: 15, proffs: false }, lagring.hamta(N_INST, {}));
   if (!Array.isArray(inst.alder)) inst.alder = [];
   while (inst.alder.length < inst.namn.length) inst.alder.push('');
   inst.alder.length = inst.namn.length;
@@ -398,7 +466,8 @@
   let resultat = null;      // { ratt, kort, gissat, exakt, svarArtist, svarTitel }
   let felText = '';
   let laddning = 0;
-  const saknas = new Set(); // låtar utan ljudklipp denna session
+  // Låtar utan ljudklipp: från kontrollsidan och från den här sessionen
+  const saknas = window.MQDeezer ? window.MQDeezer.hamtaSaknade() : new Set();
 
   function sparaSpel() { if (spel) lagring.spara(N_SPEL, spel); }
   function sparaInst() { lagring.spara(N_INST, inst); }
@@ -418,8 +487,11 @@
     spel = {
       spelare,
       tur: Math.floor(Math.random() * spelare.length),
-      kategori: inst.kategori, mal: inst.mal,
-      gissaLat: !!inst.gissaLat, bonusAr: !!inst.bonusAr, barnSvar: inst.barnSvar === 'hogt' ? 'hogt' : 'alternativ',
+      kategori: effektivKategori(inst.kategori, arFamilj(spelare.map(p => p.alder))), mal: inst.mal,
+      familj: arFamilj(spelare.map(p => p.alder)), proffs: !!inst.proffs,
+      lage: inst.lage === 'tillsammans' ? 'tillsammans' : 'mot', malTills: inst.malTills || 15, fel: 0,
+      gissaLat: inst.lage !== 'tillsammans' && !arFamilj(spelare.map(p => p.alder)) && !!inst.gissaLat,
+      bonusAr: inst.lage !== 'tillsammans' && !arFamilj(spelare.map(p => p.alder)) && !!inst.bonusAr, barnSvar: inst.barnSvar === 'hogt' ? 'hogt' : 'alternativ',
       anvanda: []
     };
     vy = 'spel'; sparaSpel(); hallSkarmenTand();
@@ -448,11 +520,13 @@
         saknas.add(lat.id);
       } catch (e) {
         if (id !== laddning) return;
+        if (e && e.message !== 'natverk' && e.message !== 'timeout') { console.error(e); saknas.add(lat.id); continue; }
         felText = 'Kunde inte nå Deezer. Kontrollera internetanslutningen och försök igen.'; fas = 'fel'; break;
       }
-      if (i === 9) { felText = 'Hittade inga ljudklipp just nu. Försök igen.'; fas = 'fel'; }
     }
-    if (id === laddning) render();
+    if (id !== laddning) return;
+    if (fas === 'laddar') { felText = 'Hittade inga ljudklipp just nu. Försök igen.'; fas = 'fel'; }
+    render();
   }
 
   function bytLat() {
@@ -480,7 +554,7 @@
     const nyttKort = { id: nasta.lat.id, artist: nasta.lat.artist, titel: nasta.lat.titel, ar, omslag: nasta.omslag };
     spel.anvanda.push(nasta.lat.id); markeraSpelad(nasta.lat.id);
     if (ratt) sp.kort.splice(platsFor(sp.kort, ar), 0, nyttKort);
-    resultat = { ratt, kort: nyttKort, gissat: g, exakt: g === ar, svarArtist: null, svarTitel: null };
+    resultat = { ratt, forsta: sp.kort.length === (ratt ? 1 : 0), kort: nyttKort, gissat: g, exakt: g === ar, svarArtist: null, svarTitel: null };
     fas = 'avslojad'; sparaSpel(); render();
   }
 
@@ -503,7 +577,7 @@
     const sp = spel.spelare[spel.tur];
     if (!arBarn(sp) || spel.barnSvar === 'hogt' || !nasta) return;
     const lat = nasta.lat;
-    const egen = poolFor(spel.kategori, sp.niva).filter(l => l.id !== lat.id);
+    const egen = poolFor(spel.kategori, sp.niva, spel.familj, spel.proffs).filter(l => l.id !== lat.id);
     // Titlar: för äldre barn gärna en annan låt av samma artist som lurigt alternativ
     let lockbete = [];
     if (sp.niva !== 'liten') lockbete = plocka(lat.titel, LATAR.filter(l => l.artist === lat.artist && l.id !== lat.id).map(l => l.titel), 1);
@@ -542,8 +616,8 @@
   const barnFragor = niva => niva === 'liten' ? ['svarTitel'] : ['svarTitel', 'svarArtist'];
   function barnRatt(sp) {
     if (!resultat || !resultat.barn) return false;
-    if (sp.niva === 'stor') return resultat.svarTitel === true && resultat.svarArtist === true;
-    return resultat.svarTitel === true;
+    if (sp.niva === 'liten' || sp.niva === 'mellan') return resultat.svarTitel === true;
+    return resultat.svarTitel === true && resultat.svarArtist === true;
   }
 
   function bonusDenhaTur() {
@@ -563,8 +637,14 @@
     const sp = spel.spelare[spel.tur];
     sp.bonus = (sp.bonus || 0) + bonusDenhaTur();
     if (resultat && resultat.barn && barnRatt(sp)) sp.kort.push(resultat.kort);
-    if (sp.kort.length >= spel.mal) {
-      ljud.pause(); vy = 'vinst'; lagring.radera(N_SPEL); window.scrollTo(0, 0); render(); return;
+    const slut = () => { ljud.pause(); vy = 'vinst'; lagring.radera(N_SPEL); window.scrollTo(0, 0); render(); };
+    if (tillsammans(spel)) {
+      const ratt = resultat && (resultat.barn ? barnRatt(sp) : resultat.ratt);
+      if (resultat && !ratt) spel.fel = (spel.fel || 0) + 1;
+      if (totalKort() >= spel.malTills) { spel.utfall = 'vinst'; return slut(); }
+      if (spel.fel >= FEL_TILLATNA) { spel.utfall = 'forlust'; return slut(); }
+    } else if (sp.kort.length >= malFor(sp)) {
+      return slut();
     }
     spel.tur = (spel.tur + 1) % spel.spelare.length;
     sparaSpel();
@@ -621,11 +701,21 @@
         <button class="alderknapp ${inst.alder[i] ? 'barn' : ''}" data-action="oppnaAlder" data-i="${i}" aria-label="Välj ålder">${inst.alder[i] ? esc(inst.alder[i]) + ' år' : 'Vuxen'}</button>
         ${inst.namn.length > 1 ? `<button data-action="taBortSpelare" data-i="${i}" aria-label="Ta bort">×</button>` : ''}
       </div>
-      <div class="spelarniva" id="niva${i}">${esc(nivaText(inst.alder[i]))}</div>`).join('');
-    const finnsBarn = inst.alder.some(a => nivaFor(a) !== 'vuxen');
-    const kat = KATEGORIER.map(k =>
-      `<button class="kat ${k.id === inst.kategori ? 'vald' : ''} ${k.id === 'blandad' ? 'bred' : ''}" data-action="valjKategori" data-id="${k.id}">${esc(k.namn)}</button>`
-    ).join('');
+      <div class="spelarniva" id="niva${i}">${esc(nivaText(inst.alder[i], arFamilj(inst.alder)))}</div>`).join('');
+    const finnsBarn = arFamilj(inst.alder);
+    const valdKat = effektivKategori(inst.kategori, finnsBarn);
+    const kat = GRUPPER.map(([g, rubrik]) => {
+      const knappar = KATEGORIER.filter(k => k.grupp === g && synligKategori(k, finnsBarn)).map(k =>
+        `<button class="kat ${k.id === valdKat ? 'vald' : ''} ${k.id === 'blandad' ? 'bred' : ''} ${g === 'tid' ? 'liten' : ''}" data-action="valjKategori" data-id="${k.id}">${esc(k.namn)}</button>`).join('');
+      if (!knappar) return '';
+      return `${rubrik ? `<div class="katrubrik">${rubrik}</div>` : ''}<div class="kategorier ${g === 'tid' ? 'artionden' : ''}">${knappar}</div>`;
+    }).join('');
+    const svarPanel = `
+        <div class="segment">
+          <button class="${inst.barnSvar !== 'hogt' ? 'vald' : ''}" data-action="valjBarnSvar" data-v="alternativ">Fyra alternativ</button>
+          <button class="${inst.barnSvar === 'hogt' ? 'vald' : ''}" data-action="valjBarnSvar" data-v="hogt">Säga högt</button>
+        </div>
+        <p class="malnot">${inst.barnSvar === 'hogt' ? 'Säg svaret högt, tryck Visa svaret och svara Ja eller Nej.' : 'Välj rätt svar bland fyra alternativ.'}</p>`;
     const bonusRegler = [];
     if (inst.bonusAr) bonusRegler.push('exakt rätt år');
     if (inst.gissaLat) bonusRegler.push('rätt artist', 'rätt låttitel');
@@ -634,20 +724,39 @@
       ${sparat ? `<div class="panel"><button class="knapp" data-action="fortsatt">Fortsätt pågående spel</button></div>` : ''}
       <div class="panel">
         <h2>Spelare</h2>
-        <p class="regler" style="margin-bottom:10px">Välj ålder så anpassas spelet. Barn upp till 12 år gissar låttitel och artist, från 13 år gissar man årtal.</p>
+        <p class="regler" style="margin-bottom:10px">Välj ålder så anpassas spelet. Är någon 17 år eller yngre gissar alla låttitel och artist i stället för årtal.</p>
         ${spelarrader}
         ${inst.namn.length < 8 ? `<button class="lank" data-action="laggTillSpelare">+ Lägg till spelare</button>` : ''}
       </div>
       <div class="panel">
         <h2>Kategori</h2>
-        <div class="kategorier">${kat}</div>
+        ${kat}
+        ${finnsBarn ? '<p class="malnot">Fler kategorier finns när bara vuxna spelar.</p>' : ''}
       </div>
+      ${finnsBarn ? `<div class="panel"><h2>Svar</h2>${svarPanel}</div>` : ''}
+      <div class="panel">
+        <h2>Spelläge</h2>
+        <div class="segment">
+          <button class="${inst.lage !== 'tillsammans' ? 'vald' : ''}" data-action="valjLage" data-v="mot">Mot varandra</button>
+          <button class="${inst.lage === 'tillsammans' ? 'vald' : ''}" data-action="valjLage" data-v="tillsammans">Tillsammans</button>
+        </div>
+        <p class="malnot">${inst.lage === 'tillsammans'
+          ? `Familjen mot musiken. Samla kort tillsammans innan ni har gjort ${FEL_TILLATNA} fel.`
+          : 'Den som först når sitt mål vinner.'}</p>
+      </div>
+      ${inst.lage === 'tillsammans' ? `
+      <div class="panel">
+        <h2>Mål tillsammans</h2>
+        <div class="segment">${MAL_TILLS.map(m => `<button class="${m === inst.malTills ? 'vald' : ''}" data-action="valjMalTills" data-m="${m}">${m} kort</button>`).join('')}</div>
+        <p class="malnot">Ni får göra ${FEL_TILLATNA} fel.</p>
+      </div>` : `
       <div class="panel">
         <h2>Först till</h2>
         <div class="segment">${MAL_VAL.map(m => `<button class="${m === inst.mal ? 'vald' : ''}" data-action="valjMal" data-m="${m}">${m} kort</button>`).join('')}</div>
-      </div>
-      <div class="panel">
-        <h2>Bonuspoäng för vuxna</h2>
+        ${finnsBarn ? `<p class="malnot">Yngre behöver färre kort: ${malForNiva(inst.mal, 'ung')} för 13–17 år, ${malForNiva(inst.mal, 'stor')} för 7–12 år och ${malForNiva(inst.mal, 'liten')} för 0–6 år.</p>` : ''}
+      </div>`}
+      ${inst.lage === 'tillsammans' || finnsBarn ? '' : `<div class="panel">
+        <h2>Bonuspoäng</h2>
         <div class="valrad">
           <div class="fragetext">Gissa artist och låttitel?<small>1 bonuspoäng för rätt artist och 1 för rätt titel.</small></div>
           ${jaNej('valjInst', 'gissaLat', !!inst.gissaLat)}
@@ -656,27 +765,32 @@
           <div class="fragetext">Bonuspoäng för exakt rätt år?<small>1 bonuspoäng om du skriver precis rätt år.</small></div>
           ${jaNej('valjInst', 'bonusAr', !!inst.bonusAr)}
         </div>
-      </div>
+      </div>`}
       <div class="panel">
         <h2>Så spelar ni</h2>
+        ${finnsBarn ? `
+        <p class="regler">Familjespel: ingen gissar årtal. På din tur spelas en låt i 30 sekunder, och du gissar vad den heter och vem som sjunger. Alla får låtar som passar deras ålder.</p>
+        <p class="regler">0–9 år behöver bara rätt låttitel för att få kortet. Från 10 år, och för vuxna, måste både låttitel och artist vara rätt. ${inst.lage === 'tillsammans'
+          ? `Alla korten räknas ihop. När ni har ${inst.malTills} kort vinner ni. Gör ni ${FEL_TILLATNA} fel vinner musiken.`
+          : `Först till sitt mål vinner. Yngre behöver färre kort.`}</p>` : `
         <p class="regler">Alla har en egen tidslinje. På din tur spelas en låt i 30 sekunder. Skriv vilket år du tror att den kom ut.</p>
-        <p class="regler">Hamnar ditt år på samma plats i din tidslinje som låtens riktiga år, får du kortet. Den första låten ger alltid ett kort. Först till ${inst.mal} kort vinner.</p>
-        ${finnsBarn ? `<p class="regler">Barn gissar inte årtal. ${inst.barnSvar === 'hogt'
-          ? 'De säger högt vad låten heter (och vem som sjunger), trycker Visa svaret och svarar Ja eller Nej.'
-          : 'De väljer bland fyra alternativ vad låten heter (och vem som sjunger). Ändra under Inställningar om ni hellre vill säga svaret högt.'} Rätt låttitel ger ett kort. Barn 10–12 år måste ha både låttitel och artist rätt.</p>` : ''}
-        ${bonusRegler.length ? `<p class="regler">För vuxna ges bonuspoäng för ${bonusRegler.join(', ').replace(/, ([^,]*)$/, ' och $1')}. De räknas för sig och avgör inte vem som vinner.</p>` : ''}
+        <p class="regler">Hamnar ditt år på samma plats i din tidslinje som låtens riktiga år, får du kortet. Den första låten ger alltid ett kort. ${inst.lage === 'tillsammans'
+          ? `Alla korten räknas ihop. När ni har ${inst.malTills} kort vinner ni. Gör ni ${FEL_TILLATNA} fel vinner musiken.`
+          : `Först till ${inst.mal} kort vinner.`}</p>`}
+        ${bonusRegler.length && inst.lage !== 'tillsammans' && !finnsBarn ? `<p class="regler">Bonuspoäng ges för ${bonusRegler.join(', ').replace(/, ([^,]*)$/, ' och $1')}. De räknas för sig och avgör inte vem som vinner.</p>` : ''}
       </div>
       <button class="knapp" data-action="starta">Starta spelet</button>
       <details class="panel installningar" ${instOppen ? 'open' : ''}>
         <summary>Inställningar</summary>
         <div class="valrad" style="margin-top:12px">
-          <div class="fragetext">Hur ska barn svara?<small>Gäller spelare upp till 12 år.</small></div>
+          <div class="fragetext">Svårighet för vuxna<small>Proffs ger mindre kända låtar. Gäller när bara vuxna spelar.</small></div>
           <div class="segment">
-            <button class="${inst.barnSvar !== 'hogt' ? 'vald' : ''}" data-action="valjBarnSvar" data-v="alternativ">Fyra alternativ</button>
-            <button class="${inst.barnSvar === 'hogt' ? 'vald' : ''}" data-action="valjBarnSvar" data-v="hogt">Säga högt</button>
+            <button class="${!inst.proffs ? 'vald' : ''}" data-action="valjProffs" data-v="0">Normal</button>
+            <button class="${inst.proffs ? 'vald' : ''}" data-action="valjProffs" data-v="1">Proffs</button>
           </div>
         </div>
-        <p class="regler" style="margin-top:16px">Spelet väljer alltid låtar ni inte har hört först.</p>
+        <p class="regler" style="margin-top:14px">Låtar som saknas hos Deezer kan letas fram med <a href="kontroll.html" style="color:var(--gul)">kontrollsidan</a>.</p>
+        <p class="regler" style="margin-top:10px">Spelet väljer alltid låtar ni inte har hört först.</p>
         <button class="lank" data-action="nollstall">Nollställ historiken</button>
       </details>
       <div class="fot">Ljudklipp från Deezer · Endast för privat bruk</div>`;
@@ -722,7 +836,8 @@
         rad.style.transform = `scale(${1 - d * 0.2})`;
         rad.style.opacity = String(1 - d * 0.28);
       });
-      niva.textContent = nivaText(ALDERVAL[valt]);
+      const andra = inst.alder.filter((_, j) => j !== i).concat([ALDERVAL[valt]]);
+      niva.textContent = nivaText(ALDERVAL[valt], arFamilj(andra));
     };
     lista.addEventListener('scroll', () => { if (!ram) ram = requestAnimationFrame(uppdatera); }, { passive: true });
     lista.addEventListener('click', e => {
@@ -761,7 +876,10 @@
     let tips = 'Skriv det år du tror att låten kom ut';
     let varning = false;
     if (gissning.length === 4 && !giltigtAr()) { tips = `Skriv ett år mellan ${MIN_AR} och ${MAX_AR}`; varning = true; }
-    else if (giltigtAr()) tips = 'Tryck Lås årtal när du är säker';
+    else if (giltigtAr()) {
+      const kort = spel.spelare[spel.tur].kort, i = platsFor(kort, +gissning), f = kort[i - 1], e = kort[i];
+      tips = !kort.length ? 'Första kortet blir alltid rätt' : !f ? `Hamnar före ${e.ar}` : !e ? `Hamnar efter ${f.ar}` : `Hamnar mellan ${f.ar} och ${e.ar}`;
+    }
     const dis = aktiv ? '' : 'disabled';
     const siffror = ['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(s =>
       `<button data-action="siffra" data-s="${s}" ${dis || (gissning.length >= 4 ? 'disabled' : '')}>${s}</button>`).join('');
@@ -776,7 +894,6 @@
           <button class="liten" data-action="siffra" data-s="sudda" ${dis || (gissning ? '' : 'disabled')} aria-label="Sudda">Sudda</button>
         </div>
         <button class="knapp" data-action="las" ${aktiv && giltigtAr() ? '' : 'disabled'}>Lås årtal</button>
-        <div class="centrera"><button class="lank" data-action="byt" ${aktiv ? '' : 'disabled'}>Låten fungerar inte? Byt låt</button></div>
       </div>`;
   }
 
@@ -786,7 +903,7 @@
       <div class="resultat ${resultat.ratt ? 'ratt' : 'fel'}">
         ${k.omslag ? `<img src="${esc(k.omslag)}" alt="">` : ''}
         <div>
-          <div class="dom">${resultat.ratt ? 'Rätt! Kortet är ditt' : 'Fel plats'}</div>
+          <div class="dom">${resultat.forsta ? 'Kortet är ditt!' : resultat.ratt ? 'Rätt! Kortet är ditt' : 'Fel plats'}</div>
           <div class="ar">${k.ar}</div>
           <div class="titel">${esc(k.titel)}</div>
           <div class="artist">${esc(k.artist)}</div>
@@ -846,11 +963,10 @@
     const visaArtist = sp.niva !== 'liten' && alt.valtTitel != null;
     return `
       <div class="panel">
-        <div class="barnstatus">${esc(sp.namn)}, tryck play och lyssna.${sp.niva === 'liten' ? ' En vuxen kan läsa upp svaren.' : ''}</div>
-        <div class="fraga-rubrik">Vad heter låten?</div>
+        ${sp.niva === 'liten' ? '<div class="barnstatus">En vuxen kan läsa upp svaren.</div>' : ''}
+        <div class="fraga-rubrik" style="margin-top:0">Vad heter låten?</div>
         ${altKnappar('titel', alt.titlar, alt.valtTitel, null, alt.valtTitel != null)}
         ${visaArtist ? `<div class="fraga-rubrik">Vem sjunger?</div>${altKnappar('artist', alt.artister, alt.valtArtist, null, false)}` : ''}
-        <div class="centrera"><button class="lank" data-action="byt">Låten fungerar inte? Byt låt</button></div>
       </div>`;
   }
 
@@ -861,7 +977,6 @@
       <div class="panel">
         <div class="barnstatus">${esc(sp.namn)}, tryck play och lyssna. ${fraga} Säg det högt!</div>
         <div class="botten"><button class="knapp" data-action="visaSvar" ${fas === 'lyssna' ? '' : 'disabled'}>Visa svaret</button></div>
-        <div class="centrera"><button class="lank" data-action="byt" ${fas === 'lyssna' ? '' : 'disabled'}>Låten fungerar inte? Byt låt</button></div>
       </div>`;
   }
 
@@ -879,17 +994,17 @@
     if (!vantarPaSvar()) {
       const ratt = barnRatt(sp);
       const bonus = sp.niva === 'mellan' && resultat.svarArtist ? ' Plus 1 bonuspoäng för artisten!' : '';
-      dom = `<div class="domtext ${ratt ? 'ratt' : 'fel'}">${ratt ? 'Rätt! Kortet är ditt.' + bonus : 'Inget kort den här gången.' + bonus}</div>`;
+      dom = `<div class="domtext ${ratt ? 'ratt' : 'fel'}">${tillsammans(spel) ? (ratt ? 'Rätt! Ett kort till er.' : 'Inget kort. Det blir ett fel.') : ratt ? 'Rätt! Kortet är ditt.' + bonus : 'Inget kort den här gången.' + bonus}</div>`;
     }
     return `
-      <div class="resultat barn">
+      ${resultat.alt ? '' : `<div class="resultat barn">
         ${k.omslag ? `<img src="${esc(k.omslag)}" alt="">` : ''}
         <div>
           <div class="titel" style="font-size:1.35rem;margin-top:0">${esc(k.titel)}</div>
           <div class="artist" style="font-size:1.05rem">${esc(k.artist)}</div>
         </div>
-      </div>
-      <div class="bonusfragor">${fragor}</div>
+      </div>`}
+      <div class="bonusfragor" ${resultat.alt ? 'style="margin-top:0"' : ''}>${fragor}</div>
       ${dom}`;
   }
 
@@ -900,11 +1015,21 @@
       <div class="info"><div class="t">${esc(k.titel)}</div><div class="a">${esc(k.artist)}</div></div></div>`).join('');
   }
 
+  function vyLagmatare() {
+    const tot = totalKort(), fel = spel.fel || 0;
+    const prickar = Array.from({ length: FEL_TILLATNA }, (_, i) => `<span class="${i < fel ? 'anvand' : ''}"></span>`).join('');
+    return `<div class="lagmatare">
+      <div class="lagrad"><span>Tillsammans</span><b>${tot} av ${spel.malTills} kort</b></div>
+      <div class="lagbar"><div style="width:${Math.min(100, tot / spel.malTills * 100)}%"></div></div>
+      <div class="lagrad"><span>Fel kvar</span><span class="felprickar" aria-label="${FEL_TILLATNA - fel} fel kvar">${prickar}</span></div>
+    </div>`;
+  }
+
   function vySpel() {
     const sp = spel.spelare[spel.tur];
     const kat = kategori(spel.kategori);
     const visaBonus = bonusPa(spel);
-    const chips = spel.spelare.map((s, i) => `<span class="chip ${i === spel.tur ? 'aktiv' : ''}">${esc(s.namn)}<b>${s.kort.length}</b>${visaBonus ? `<span class="bon">+${s.bonus || 0}</span>` : ''}</span>`).join('');
+    const chips = spel.spelare.map((s, i) => `<span class="chip ${i === spel.tur ? 'aktiv' : ''}">${esc(s.namn)}<b>${s.kort.length}${tillsammans(spel) ? '' : '/' + malFor(s)}</b>${visaBonus && s.bonus ? `<span class="bon">+${s.bonus}</span>` : ''}</span>`).join('');
 
     const barn = arBarn(sp);
     let status = '';
@@ -914,45 +1039,61 @@
 
     let botten = '';
     if (fas === 'avslojad') {
-      const vinner = sp.kort.length >= spel.mal;
+      let vinner;
+      if (tillsammans(spel)) {
+        const ratt = resultat.barn ? barnRatt(sp) : resultat.ratt;
+        vinner = (resultat.barn && vantarPaSvar()) ? false : (totalKort() + (resultat.barn && ratt ? 1 : 0) >= spel.malTills || (!ratt && (spel.fel || 0) + 1 >= FEL_TILLATNA));
+      } else vinner = sp.kort.length + (resultat.barn && barnRatt(sp) ? 1 : 0) >= malFor(sp);
       const nastaNamn = spel.spelare[(spel.tur + 1) % spel.spelare.length].namn;
-      const text = vantarPaSvar() ? 'Svara på frågorna ovan' : vinner ? 'Se vinnaren' : spel.spelare.length > 1 ? 'Nästa: ' + esc(nastaNamn) : 'Nästa låt';
+      const text = vantarPaSvar() ? 'Svara på frågorna ovan' : vinner ? (tillsammans(spel) ? 'Se resultatet' : 'Se vinnaren') : spel.spelare.length > 1 ? 'Nästa: ' + esc(nastaNamn) : 'Nästa låt';
       botten = `<div class="botten"><button class="knapp" data-action="nasta" ${vantarPaSvar() ? 'disabled' : ''}>${text}</button></div>`;
     } else if (fas === 'fel') {
       botten = `<div class="botten"><button class="knapp" data-action="forsokIgen">Försök igen</button></div>`;
     }
 
     return `
-      <div class="topp"><span>${esc(kat.namn)} · först till ${spel.mal}</span><button data-action="avsluta">Avsluta</button></div>
+      <div class="topp"><span class="kattext">${esc(kat.namn)}${tillsammans(spel) ? '' : ' · först till ' + spel.mal}</span>
+        <span class="toppknappar">${fas === 'lyssna' ? '<button data-action="byt">Byt låt</button>' : ''}<button data-action="avsluta">Avsluta</button></span></div>
+      ${tillsammans(spel) ? vyLagmatare() : ''}
       <div class="poang">${chips}</div>
-      <h2 class="tur">${spel.spelare.length > 1 ? esc(genitiv(sp.namn)) + ' tur' : 'Din tur'}</h2>
-      <div class="panel">
-        <div class="spelare">
-          <div class="vinyl" id="vinyl">${fas === 'avslojad' && resultat && resultat.kort.omslag ? `<img src="${esc(resultat.kort.omslag)}" alt="">` : '<div class="hal"></div>'}</div>
-          <div class="kontroll">
-            <div class="rad">
-              <button class="spela" id="spelaKnapp" data-action="spela" ${nasta ? '' : 'disabled'} aria-label="Spela eller pausa">${IKON_SPELA}</button>
-              <div class="latnamn">${fas === 'avslojad' ? esc(resultat.kort.titel) : 'Mystisk låt'}</div>
-            </div>
-            <div class="progress"><div id="bar"></div></div>
-            <div class="tid"><span id="tidNu">0:00</span><span>0:30</span></div>
-            ${nasta ? `<button class="omstart" data-action="franBorjan">Spela från början</button>` : ''}
-          </div>
+      <div class="panel spelbar">
+        <div class="vinyl" id="vinyl">${fas === 'avslojad' && resultat && resultat.kort.omslag ? `<img src="${esc(resultat.kort.omslag)}" alt="">` : '<div class="hal"></div>'}</div>
+        <div class="mitt">
+          <h2 class="tur">${spel.spelare.length > 1 ? esc(genitiv(sp.namn)) + ' tur' : 'Din tur'}</h2>
+          <div class="progress"><div id="bar"></div></div>
+          <div class="tid"><span id="tidNu">0:00</span>${nasta ? `<button class="omstart" data-action="franBorjan">Börja om</button>` : ''}<span>0:30</span></div>
         </div>
-        ${status ? `<div class="status">${status}</div>` : ''}
-        ${fas === 'avslojad' && resultat ? (resultat.barn ? vyBarnResultat(sp) : vyResultat(sp)) : ''}
+        <button class="spela" id="spelaKnapp" data-action="spela" ${nasta ? '' : 'disabled'} aria-label="Spela eller pausa">${IKON_SPELA}</button>
       </div>
-      ${fas === 'avslojad' ? botten : ''}
+      ${status && fas !== 'lyssna' ? `<div class="status">${status}</div>` : ''}
+      ${fas === 'avslojad' && resultat ? `<div class="panel">${resultat.barn ? vyBarnResultat(sp) : vyResultat(sp)}</div>${botten}` : ''}
       ${(fas === 'lyssna' || fas === 'laddar') && !barn ? vyKnappsats() : ''}
       ${(fas === 'lyssna' || fas === 'laddar') && barn ? vyBarnLyssna(sp) : ''}
       ${fas === 'fel' ? botten : ''}
-      <div class="panel" style="margin-top:14px">
-        <h2>${spel.spelare.length > 1 ? esc(genitiv(sp.namn)) + (barn ? ' kort' : ' tidslinje') : (barn ? 'Dina kort' : 'Din tidslinje')} · ${sp.kort.length}/${spel.mal}</h2>
+      <div class="panel" style="margin-top:10px">
+        <h2>${spel.spelare.length > 1 ? esc(genitiv(sp.namn)) + (barn ? ' kort' : ' tidslinje') : (barn ? 'Dina kort' : 'Din tidslinje')} · ${tillsammans(spel) ? sp.kort.length : sp.kort.length + '/' + malFor(sp)}</h2>
         <div class="tidslinje">${barn ? vyBarnKort(sp) : vyTidslinje(sp)}</div>
       </div>`;
   }
 
+  function vyTillsammansSlut() {
+    const vann = spel.utfall === 'vinst';
+    const rader = spel.spelare.slice().sort((a, b) => b.kort.length - a.kort.length)
+      .map(s => `<tr><td>${esc(s.namn)}</td><td>${s.kort.length}</td></tr>`).join('');
+    return `
+      <div class="vinst"><div class="krona">${vann ? 'Ni vann' : 'Musiken vann'}</div>
+        <h2>${vann ? 'Bra jobbat, alla!' : 'Nästan!'}</h2>
+        <p>${totalKort()} av ${spel.malTills} kort · ${spel.fel || 0} fel</p></div>
+      <div class="panel"><h2>Allas kort</h2>
+        <table class="stallning"><tr><th>Spelare</th><th>Kort</th></tr>${rader}</table></div>
+      <div class="botten">
+        <button class="knapp" data-action="igen">${vann ? 'Spela igen' : 'Försök igen'}</button>
+        <button class="knapp sek" data-action="tillStart">Till startsidan</button>
+      </div>`;
+  }
+
   function vyVinst() {
+    if (tillsammans(spel)) return vyTillsammansSlut();
     const sp = spel.spelare[spel.tur];
     const visaBonus = bonusPa(spel);
     const kort = arBarn(sp) ? vyBarnKort(sp) : sp.kort.map(k => `<div class="kort" style="background:${farg(k.ar)}"><div class="ar">${k.ar}</div>
@@ -960,7 +1101,7 @@
     const ordning = spel.spelare.slice().sort((a, b) => b.kort.length - a.kort.length || (b.bonus || 0) - (a.bonus || 0));
     const rader = ordning.map(s => `<tr class="${s === sp ? 'etta' : ''}"><td>${esc(s.namn)}</td><td>${s.kort.length}</td>${visaBonus ? `<td>${s.bonus || 0}</td>` : ''}</tr>`).join('');
     return `
-      <div class="vinst"><div class="krona">Vinnare</div><h2>${esc(sp.namn)}</h2><p>${sp.kort.length} kort${arBarn(sp) ? '' : ' i rätt ordning'}</p></div>
+      <div class="vinst"><div class="krona">Vinnare</div><h2>${esc(sp.namn)}</h2><p>${sp.kort.length} kort${arBarn(sp) ? '' : ' i rätt ordning'}${sp.kort.length < spel.mal ? ` (mål ${malFor(sp)})` : ''}</p></div>
       ${spel.spelare.length > 1 || visaBonus ? `<div class="panel"><h2>Ställning</h2>
         <table class="stallning"><tr><th>Spelare</th><th>Kort</th>${visaBonus ? '<th>Bonus</th>' : ''}</tr>${rader}</table></div>` : ''}
       <div class="panel"><h2>${arBarn(sp) ? 'Vinnande kort' : 'Vinnande tidslinje'}</h2><div class="tidslinje">${kort}</div></div>
@@ -995,6 +1136,8 @@
       case 'taBortSpelare': stangAlder(); inst.namn.splice(+el.dataset.i, 1); inst.alder.splice(+el.dataset.i, 1); sparaInst(); render(); break;
       case 'valjKategori': inst.kategori = el.dataset.id; sparaInst(); render(); break;
       case 'valjMal': inst.mal = +el.dataset.m; sparaInst(); render(); break;
+      case 'valjMalTills': inst.malTills = +el.dataset.m; sparaInst(); render(); break;
+      case 'valjLage': inst.lage = el.dataset.v; sparaInst(); render(); break;
       case 'valjInst': inst[el.dataset.k] = el.dataset.v === '1'; sparaInst(); render(); break;
       case 'starta': startaSpel(); break;
       case 'fortsatt': {
@@ -1012,6 +1155,7 @@
       case 'visaSvar': visaSvaret(); break;
       case 'oppnaAlder': oppnaAlder(+el.dataset.i); break;
       case 'alt': valjAlternativ(el.dataset.typ, el.dataset.i); break;
+      case 'valjProffs': inst.proffs = el.dataset.v === '1'; sparaInst(); render(); break;
       case 'valjBarnSvar': inst.barnSvar = el.dataset.v; sparaInst(); render(); break;
       case 'svar': if (resultat) { resultat[el.dataset.k] = el.dataset.v === '1'; render(); } break;
       case 'byt': bytLat(); break;

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140f1f">
+<title>Musikquizet – kontrollera låtar</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  :root { --bg: #140f1f; --yta: #1f1830; --yta2: #2b2243; --kant: #3a2f57; --text: #f6f1ff; --dim: #a99cc4; --accent: #ff4f8b; --accent2: #ff8a3d; --gul: #ffd23f; --gron: #3ddc97; --rod: #ff5d6c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 16px; }
+  main { max-width: 760px; margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) 16px 40px; }
+  h1 { font-size: 1.8rem; margin: 6px 0 4px; background: linear-gradient(90deg, var(--gul), var(--accent2), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  p { color: var(--dim); line-height: 1.5; margin: 6px 0; }
+  a { color: var(--gul); }
+  .panel { background: var(--yta); border: 1px solid var(--kant); border-radius: 18px; padding: 14px; margin: 12px 0; }
+  .knappar { display: flex; gap: 8px; flex-wrap: wrap; }
+  button { font: inherit; border: 0; border-radius: 12px; padding: 12px 16px; font-weight: 800; cursor: pointer; color: #fff; background: var(--yta2); border: 1px solid var(--kant); }
+  button.prim { background: linear-gradient(90deg, var(--accent), var(--accent2)); border: 0; }
+  button:disabled { opacity: 0.4; cursor: default; }
+  .bar { height: 12px; border-radius: 6px; background: var(--yta2); overflow: hidden; margin: 12px 0 8px; }
+  .bar div { height: 100%; width: 0; background: linear-gradient(90deg, var(--gron), var(--gul)); transition: width 0.2s; }
+  .siffror { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+  .siffror div { background: var(--yta2); border-radius: 12px; padding: 8px 4px; }
+  .siffror b { display: block; font-size: 1.5rem; }
+  .siffror small { color: var(--dim); }
+  .ok b { color: var(--gron); } .svag b { color: var(--gul); } .saknas b { color: var(--rod); }
+  h2 { font-size: 1.05rem; margin: 4px 0 8px; }
+  .rad { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 0.95rem; }
+  .rad .text { flex: 1; min-width: 0; }
+  .rad .liten { color: var(--dim); font-size: 0.85rem; }
+  .rad button { padding: 6px 10px; font-size: 0.85rem; flex: none; }
+  .tom { color: var(--dim); font-style: italic; }
+  .status { color: var(--dim); min-height: 1.4em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kontrollera låtar</h1>
+  <p>Sidan söker efter varje låt i spelet hos Deezer. Låtar som inte hittas sparas, och spelet hoppar sedan över dem. Det tar ungefär 7 minuter för hela listan. Låt sidan vara öppen tills den är klar. Om du stänger den fortsätter den där den var nästa gång.</p>
+  <p><a href="index.html">Tillbaka till spelet</a></p>
+
+  <div class="panel">
+    <div class="knappar">
+      <button class="prim" id="start">Starta kontroll</button>
+      <button id="paus" disabled>Pausa</button>
+      <button id="nollstall">Börja om från början</button>
+    </div>
+    <div class="bar"><div id="bar"></div></div>
+    <div class="status" id="status"></div>
+    <div class="siffror">
+      <div><b id="nKlara">0</b><small>kontrollerade</small></div>
+      <div class="ok"><b id="nOk">0</b><small>hittade</small></div>
+      <div class="svag"><b id="nSvag">0</b><small>osäkra</small></div>
+      <div class="saknas"><b id="nSaknas">0</b><small>saknas</small></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="knappar"><button id="kopiera">Kopiera listan</button></div>
+    <p>Kopiera listan och klistra in den i chatten med Claude, så rättas eller byts låtarna ut.</p>
+  </div>
+
+  <div class="panel"><h2>Saknas hos Deezer</h2><div id="listaSaknas"></div></div>
+  <div class="panel"><h2>Osäkra träffar</h2><p>Deezer hittade något, men namnet stämmer inte helt. Lyssna och kontrollera.</p><div id="listaSvag"></div></div>
+</main>
+<audio id="ljud" preload="none"></audio>
+
+<script src="latar.js"></script>
+<script src="deezer.js"></script>
+<script>
+(function () {
+  'use strict';
+  const N_KONTROLL = 'musikquizet.kontroll.v1';
+  const SVAG_GRANS = 70;       // under detta räknas träffen som osäker
+  const SAMTIDIGA = 2;         // Deezer tillåter ungefär 50 anrop per 5 sekunder
+  const PAUS_MS = 400;
+
+  const LATAR = (window.LATAR || []).map(([artist, titel, ar]) => ({ id: artist + '|' + titel, artist, titel, ar }));
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const vanta = ms => new Promise(r => setTimeout(r, ms));
+  const ljud = $('ljud');
+
+  let res = {};
+  try { res = JSON.parse(localStorage.getItem(N_KONTROLL) || '{}'); } catch (e) { res = {}; }
+  const spara = () => {
+    try { localStorage.setItem(N_KONTROLL, JSON.stringify(res)); } catch (e) {}
+    const saknade = new Set(Object.keys(res).filter(id => res[id].s === 'saknas'));
+    window.MQDeezer.sparaSaknade(saknade);
+  };
+
+  let kor = false;
+
+  function visa() {
+    const klara = LATAR.filter(l => res[l.id]);
+    const ok = klara.filter(l => res[l.id].s === 'ok').length;
+    const svaga = klara.filter(l => res[l.id].s === 'svag');
+    const saknas = klara.filter(l => res[l.id].s === 'saknas');
+    $('nKlara').textContent = klara.length + ' / ' + LATAR.length;
+    $('nOk').textContent = ok; $('nSvag').textContent = svaga.length; $('nSaknas').textContent = saknas.length;
+    $('bar').style.width = (klara.length / LATAR.length * 100) + '%';
+    $('listaSaknas').innerHTML = saknas.length ? saknas.map(l => `<div class="rad"><div class="text">${esc(l.artist)} – ${esc(l.titel)} <span class="liten">(${l.ar})</span></div></div>`).join('') : '<div class="tom">Inga ännu.</div>';
+    $('listaSvag').innerHTML = svaga.length ? svaga.map(l => { const r = res[l.id]; return `<div class="rad"><div class="text">${esc(l.artist)} – ${esc(l.titel)} <span class="liten">(${l.ar})</span><br><span class="liten">Deezer: ${esc(r.a)} – ${esc(r.t)} · poäng ${r.p}</span></div>${r.u ? `<button data-spela="${esc(r.u)}">Lyssna</button>` : ''}</div>`; }).join('') : '<div class="tom">Inga ännu.</div>';
+  }
+
+  async function kontrollera(lat) {
+    for (let forsok = 0; forsok < 4; forsok++) {
+      try {
+        const t = await window.MQDeezer.hitta(lat, 15000);
+        if (!t) return { s: 'saknas' };
+        return { s: t.poang < SVAG_GRANS ? 'svag' : 'ok', p: t.poang, a: t.artist, t: t.titel, u: t.preview };
+      } catch (e) {
+        $('status').textContent = 'Deezer svarar inte just nu. Väntar och försöker igen…';
+        await vanta(5000 * (forsok + 1));
+      }
+    }
+    return null; // ingen kontakt – lämnas okontrollerad
+  }
+
+  async function arbetare(ko) {
+    while (kor && ko.length) {
+      const lat = ko.shift();
+      $('status').textContent = 'Kontrollerar: ' + lat.artist + ' – ' + lat.titel;
+      const r = await kontrollera(lat);
+      if (r) { res[lat.id] = r; spara(); visa(); }
+      await vanta(PAUS_MS);
+    }
+  }
+
+  async function starta() {
+    if (kor) return;
+    kor = true; $('start').disabled = true; $('paus').disabled = false;
+    const ko = LATAR.filter(l => !res[l.id]);
+    await Promise.all(Array.from({ length: SAMTIDIGA }, () => arbetare(ko)));
+    const klar = LATAR.every(l => res[l.id]);
+    kor = false; $('start').disabled = false; $('paus').disabled = true;
+    $('start').textContent = klar ? 'Kontrollera igen' : 'Fortsätt';
+    $('status').textContent = klar ? 'Klart! Spelet hoppar nu över låtarna som saknas.' : 'Pausad.';
+  }
+
+  $('start').addEventListener('click', () => {
+    if (LATAR.every(l => res[l.id])) res = {};
+    starta();
+  });
+  $('paus').addEventListener('click', () => { kor = false; $('status').textContent = 'Pausar…'; });
+  $('nollstall').addEventListener('click', () => {
+    if (!confirm('Börja om? Alla resultat raderas och spelet spelar alla låtar igen.')) return;
+    kor = false; res = {}; spara(); visa(); $('start').textContent = 'Starta kontroll'; $('status').textContent = '';
+  });
+  $('kopiera').addEventListener('click', async () => {
+    const rad = l => `${l.artist} – ${l.titel} (${l.ar})`;
+    const saknas = LATAR.filter(l => res[l.id] && res[l.id].s === 'saknas').map(rad);
+    const svaga = LATAR.filter(l => res[l.id] && res[l.id].s === 'svag').map(l => `${rad(l)} → Deezer: ${res[l.id].a} – ${res[l.id].t} (poäng ${res[l.id].p})`);
+    const text = `Musikquizet – kontroll mot Deezer\nSAKNAS (${saknas.length}):\n${saknas.join('\n') || '-'}\n\nOSÄKRA (${svaga.length}):\n${svaga.join('\n') || '-'}`;
+    try { await navigator.clipboard.writeText(text); $('status').textContent = 'Listan är kopierad.'; }
+    catch (e) {
+      const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); $('status').textContent = 'Listan är kopierad.'; } catch (e2) { $('status').textContent = 'Kunde inte kopiera automatiskt.'; }
+      ta.remove();
+    }
+  });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-spela]');
+    if (!b) return;
+    if (ljud.src === b.dataset.spela && !ljud.paused) { ljud.pause(); return; }
+    ljud.src = b.dataset.spela; const p = ljud.play(); if (p && p.catch) p.catch(() => {});
+  });
+
+  const klara = LATAR.filter(l => res[l.id]).length;
+  if (klara && klara < LATAR.length) $('start').textContent = 'Fortsätt';
+  else if (klara) $('start').textContent = 'Kontrollera igen';
+  visa();
+})();
+</script>
+</body>
+</html>
