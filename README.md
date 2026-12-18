@@ -26,6 +26,7 @@ Välj ålder bredvid namnet: 0–17 år eller Vuxen (förvalt).
 - Vuxna: både låttitel och artist måste vara rätt. Alla låtar i kategorin.
 I familjespel visas bara kategorierna Helt blandad, Mello, Partyhits, Sommarhits, Film och TV, Svensk pop, Pop och Jul. Instrumentala låtar spelas inte i familjespel. Låtarna följer vald kategori.
 Svarssätt väljs på startsidan: Fyra alternativ eller Säga högt (tryck Visa svaret och svara Ja eller Nej). Fyra alternativ gäller bara barn upp till 12 år, vuxna och 13–17 år säger alltid svaret högt.
+Med fyra alternativ visas frågorna om titel och artist samtidigt. Byt låt finns kvar även när svaret visas; då räknas ingenting.
 Barn får tidlösa barnlåtar (taggen barn) och låtar som kommit sedan de var ungefär 4 år, t.ex. en 8-åring låtar från 2022 och framåt. Väljer man Mello får barnen oftast (3 av 4) låtar från de senaste fem åren.
 Bara vuxna: man gissar årtal och placerar i sin tidslinje som vanligt.
 
@@ -47,12 +48,19 @@ Varje låt har k3 (nästan alla kan den), k2 (känd) eller k1 (mindre känd).
 Öppna `kontroll.html` (länk finns under Inställningar). Den söker efter alla låtar hos Deezer, ungefär 7 minuter. Låtar som saknas sparas i webbläsaren och spelet hoppar över dem. Med Kopiera listan kan listan klistras in i chatten för att rättas.
 Obs: resultatet sparas per webbläsare och adress. Kör sidan på samma adress som du spelar på (t.ex. GitHub Pages i telefonen).
 
+## Turordning
+Den som står först i spelarlistan börjar, sedan går turen nedåt. Pilen till vänster om namnet flyttar en spelare uppåt.
+
+## Svenska julsånger
+Klassiska svenska julsånger (artist "Traditionell", taggarna svjul och trad) spelas bara i kategorin Jul i familjespel. Barnen får dem i första hand, vuxna kan få både dem och vanliga julhits. Spelet söker på titeln hos Deezer och tar den mest spelade versionen, men undviker karaoke. För dem frågas bara efter titeln.
+Julsånger spelas i andra kategorier bara i november och december.
+
 ## Pågående spel
 Om ett spel är sparat visar startsidan bara Fortsätt pågående spel och Avsluta pågående spel. Avsluta raderar det sparade spelet och visar den vanliga startsidan.
 
 ## Spellägen
 - Mot varandra: först till 5, 8 eller 10 kort. Yngre behöver färre kort: 13–17 år 9 av 10, 7–12 år 7 av 10, 0–6 år 5 av 10.
-- Tillsammans (familjen mot musiken): alla korten räknas ihop. Når ni målet (10, 15 eller 20 kort) innan ni har gjort 5 fel vinner ni. Ingen bonuspoäng i det här läget.
+- Tillsammans (familjen mot musiken): alla kort räknas ihop och ni spelar tills ni når målet (10, 15 eller 20 kort). Det syns inte vem som missar. Slutskärmen visar hur många låtar det tog, och rekordet (färst låtar) sparas per mål.
 
 - Bara för kul: ingen vinner och inga poäng räknas. Spelarna turas om. Vuxna gissar årtal utan tidslinje och ser hur nära de var (Exakt rätt!, Nära! upp till 2 år ifrån, annars antal år ifrån). Barn och familjespel gissar titel och artist som vanligt. Man spelar tills man trycker Avsluta.
   Läget väljs automatiskt när någon får åldern 0–6 år, med en tydlig text under Spelläge. Har man själv valt ett läge byts det inte.
@@ -69,4 +77,4 @@ Taggar skrivs med mellanslag, t.ex. "pop party k3". Se listan överst i latar.js
 Låtar som bara har taggen barn spelas inte för vuxna.
 
 ## Låtlistan
-1 988 låtar (december 2026). Ungefär 120 kB, och GitHub Pages skickar den komprimerad (ungefär 36 kB).
+2 011 låtar (december 2026). Ungefär 120 kB, och GitHub Pages skickar den komprimerad (ungefär 36 kB).

@@ -5,11 +5,37 @@
 // Kändhet: k3 = nästan alla kan den, k2 = känd, k1 = mindre känd
 // Decennierna räknas fram ur årtalet.
 window.LATAR = [
+  // ---------- 1850-talet ----------
+  ["Traditionell", "Bjällerklang", 1857, "jul barn svjul trad k3"],
+  // ---------- 1890-talet ----------
+  ["Traditionell", "Gläns över sjö och strand", 1891, "jul barn svjul trad k3"],
+  ["Traditionell", "Nu tändas tusen juleljus", 1898, "jul barn svjul trad k3"],
+  ["Traditionell", "Tomtarnas julnatt", 1898, "jul barn svjul trad k3"],
+  // ---------- 1900-talet ----------
+  ["Traditionell", "Hej tomtegubbar", 1900, "jul barn svjul trad k3"],
+  ["Traditionell", "Räven raskar över isen", 1900, "jul barn svjul trad k3"],
+  ["Traditionell", "Raska fötter springa tripp tripp tripp", 1900, "jul barn svjul trad k3"],
+  ["Traditionell", "Nu är det jul igen", 1900, "jul barn svjul trad k3"],
+  ["Traditionell", "Staffan var en stalledräng", 1900, "jul barn svjul trad k3"],
+  ["Traditionell", "Sankta Lucia", 1900, "jul barn svjul trad k3"],
+  ["Traditionell", "Goder afton", 1900, "jul barn svjul trad k3"],
+  ["Traditionell", "Det strålar en stjärna", 1900, "jul barn svjul trad k3"],
+  ["Traditionell", "Vi äro musikanter", 1900, "jul barn svjul trad k3"],
+  ["Traditionell", "Små grodorna", 1900, "jul barn svjul trad k3"],
+  ["Traditionell", "Tre små gummor", 1900, "jul barn svjul trad k3"],
+  // ---------- 1910-talet ----------
+  ["Traditionell", "När det lider mot jul", 1913, "jul barn svjul trad k3"],
+  // ---------- 1920-talet ----------
+  ["Traditionell", "Jul, jul, strålande jul", 1921, "jul barn svjul trad k3"],
+  ["Traditionell", "Natten går tunga fjät", 1928, "jul barn svjul trad k3"],
   // ---------- 1930-talet ----------
   ["Evert Taube", "Calle Schewens vals", 1931, "klassiker k2 sommar"],
   // ---------- 1940-talet ----------
   ["Alice Babs", "Swing it, magistern", 1940, "klassiker k2"],
   ["Cliff Edwards", "When You Wish Upon a Star", 1940, "barn k3"],
+  ["Traditionell", "Tre pepparkaksgubbar", 1940, "jul barn svjul trad k3"],
+  ["Traditionell", "Musevisan", 1940, "jul barn svjul trad k3"],
+  ["Traditionell", "Ser du stjärnan i det blå", 1940, "jul barn svjul trad k3"],
   ["Bing Crosby", "White Christmas", 1942, "pop jul k3"],
   ["Nat King Cole", "The Christmas Song", 1946, "pop jul k2"],
   ["Gene Autry", "Here Comes Santa Claus", 1947, "pop jul k1"],
@@ -69,6 +95,8 @@ window.LATAR = [
   ["Elvis Presley", "Are You Lonesome Tonight?", 1960, "pop ballad k1"],
   ["Roy Orbison", "Only the Lonely", 1960, "pop ballad k1"],
   ["Siw Malmkvist", "Alla andra får varann", 1960, "klassiker k2 mello"],
+  ["Traditionell", "Hej mitt vinterland", 1960, "jul barn svjul trad k3"],
+  ["Traditionell", "Snögubben", 1960, "jul barn svjul trad k3"],
   ["Ben E. King", "Stand by Me", 1961, "k2 ballad film"],
   ["Chubby Checker", "Let's Twist Again", 1961, "pop party k2"],
   ["Del Shannon", "Runaway", 1961, "pop k2"],

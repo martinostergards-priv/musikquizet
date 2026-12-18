@@ -24,11 +24,20 @@
   const STRAFFORD = ['karaoke', 'instrumental', 'cover', 'tribute', 'remix', 'live', 'acoustic', 'originally', 'famous', 'version by', 'remaster', 'remastered', 'edit'];
 
   // Poäng för hur väl en träff hos Deezer stämmer med låten i listan. -1 = inte samma låt.
+  const arTrad = lat => lat.trad || lat.artist === 'Traditionell';
   function poang(tr, lat) {
     if (!tr || !tr.preview || !tr.artist) return -1;
     const a = norm(tr.artist.name), qa = norm(huvudartist(lat.artist));
     const t = norm(tr.title), qtHel = norm(lat.titel), qt = norm(rensaTitel(lat.titel)) || qtHel;
     let p = 0;
+    if (arTrad(lat)) {
+      // Traditionell sång: vilken artist som helst, men titeln ska stämma och versionen vara populär
+      if (t === qt || t === qtHel) p += 60; else if (t.startsWith(qt)) p += 40; else return -1;
+      for (const ord of STRAFFORD.concat(['karaoke version', 'piano', 'lullaby', 'music box', 'sing along'])) {
+        if ((' ' + t + ' ').includes(' ' + ord + ' ') || (' ' + a + ' ').includes(' ' + ord + ' ')) p -= 30;
+      }
+      return p + Math.min(30, (tr.rank || 0) / 20000);
+    }
     if (a === qa) p += 50;
     else if (a.includes(qa) || qa.includes(a)) p += 35;
     else {
@@ -48,11 +57,12 @@
   // Söker låten. Svarar med { preview, omslag, poang, artist, titel } eller null. Kastar 'natverk' om Deezer inte svarar alls.
   async function hitta(lat, ms) {
     const artist = huvudartist(lat.artist), titel = rensaTitel(lat.titel) || lat.titel;
-    const fragor = ['artist:"' + artist + '" track:"' + titel + '"', artist + ' ' + titel];
+    const fragor = arTrad(lat) ? ['track:"' + titel + '"', titel + ' jul']
+      : ['artist:"' + artist + '" track:"' + titel + '"', artist + ' ' + titel];
     let natverksfel = 0;
     for (const q of fragor) {
       try {
-        const d = await jsonp('https://api.deezer.com/search?limit=15&q=' + encodeURIComponent(q), ms);
+        const d = await jsonp('https://api.deezer.com/search?limit=' + (arTrad(lat) ? 25 : 15) + '&q=' + encodeURIComponent(q), ms);
         if (d && d.error) { natverksfel++; continue; }
         let bast = null, bastP = 0;
         for (const tr of (d && d.data) || []) { const p = poang(tr, lat); if (p > bastP) { bastP = p; bast = tr; } }
