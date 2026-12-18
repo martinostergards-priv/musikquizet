@@ -15,11 +15,11 @@ Ett Hitster-inspirerat musikquiz för en telefon. Spelet använder Deezers ljudk
 - Bonuspoäng (väljs på startsidan): 1 för exakt rätt år, 1 för rätt artist och 1 för rätt låttitel. Artist och titel gissar man högt, och efter svaret svarar man Ja eller Nej på om man hade rätt. Bonuspoängen avgör inte vem som vinner.
 
 ## Barnläge
-Välj ålder bredvid namnet: Vuxen eller 3–12 år. Vuxen gissar årtal.
+Välj ålder bredvid namnet: 0–17 år eller Vuxen (förvalt).
 - Upp till 6 år: gissa låttiteln. Bara barnlåtar.
 - 7–9 år: gissa låttiteln, rätt artist ger 1 bonuspoäng. Barnlåtar och kända hits.
 - 10–12 år: både låttitel och artist måste vara rätt. Kända hits.
-- 13 år och äldre: som vuxen.
+- 13–17 år och Vuxen: gissa årtal.
 Under Inställningar väljer man hur barn svarar: Fyra alternativ (standard) eller Säga högt (tryck Visa svaret och svara Ja eller Nej). Med fyra alternativ får äldre barn ibland en annan låt av samma artist som lurigt alternativ. Barnens kort visas utan årtal. Alla tävlar om samma antal kort.
 
 ## Publicera på GitHub Pages
