@@ -25,7 +25,8 @@ Välj ålder bredvid namnet: 0–17 år eller Vuxen (förvalt).
 - 13–17 år: både låttitel och artist måste vara rätt. Nyare och kända låtar.
 - Vuxna: både låttitel och artist måste vara rätt. Alla låtar i kategorin.
 I familjespel visas bara kategorierna Helt blandad, Mello, Partyhits, Sommarhits, Film och TV, Svensk pop, Pop och Jul. Instrumentala låtar spelas inte i familjespel. Låtarna följer vald kategori.
-Svarssätt väljs på startsidan: Fyra alternativ eller Säga högt (tryck Visa svaret och svara Ja eller Nej).
+Svarssätt väljs på startsidan: Fyra alternativ eller Säga högt (tryck Visa svaret och svara Ja eller Nej). Fyra alternativ gäller bara barn upp till 12 år, vuxna och 13–17 år säger alltid svaret högt.
+Barn får tidlösa barnlåtar (taggen barn) och låtar som kommit sedan de var ungefär 4 år, t.ex. en 8-åring låtar från 2022 och framåt. Väljer man Mello får barnen oftast (3 av 4) låtar från de senaste fem åren.
 Bara vuxna: man gissar årtal och placerar i sin tidslinje som vanligt.
 
 ## Kategorier
@@ -46,6 +47,9 @@ Varje låt har k3 (nästan alla kan den), k2 (känd) eller k1 (mindre känd).
 Öppna `kontroll.html` (länk finns under Inställningar). Den söker efter alla låtar hos Deezer, ungefär 7 minuter. Låtar som saknas sparas i webbläsaren och spelet hoppar över dem. Med Kopiera listan kan listan klistras in i chatten för att rättas.
 Obs: resultatet sparas per webbläsare och adress. Kör sidan på samma adress som du spelar på (t.ex. GitHub Pages i telefonen).
 
+## Pågående spel
+Om ett spel är sparat visar startsidan bara Fortsätt pågående spel och Avsluta pågående spel. Avsluta raderar det sparade spelet och visar den vanliga startsidan.
+
 ## Spellägen
 - Mot varandra: först till 5, 8 eller 10 kort. Yngre behöver färre kort: 13–17 år 9 av 10, 7–12 år 7 av 10, 0–6 år 5 av 10.
 - Tillsammans (familjen mot musiken): alla korten räknas ihop. Når ni målet (10, 15 eller 20 kort) innan ni har gjort 5 fel vinner ni. Ingen bonuspoäng i det här läget.
@@ -65,4 +69,4 @@ Taggar skrivs med mellanslag, t.ex. "pop party k3". Se listan överst i latar.js
 Låtar som bara har taggen barn spelas inte för vuxna.
 
 ## Låtlistan
-1 976 låtar (december 2026). Ungefär 120 kB, och GitHub Pages skickar den komprimerad (ungefär 36 kB).
+1 988 låtar (december 2026). Ungefär 120 kB, och GitHub Pages skickar den komprimerad (ungefär 36 kB).
