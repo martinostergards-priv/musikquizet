@@ -58,6 +58,32 @@
 
   .spelarrad { display: flex; gap: 8px; margin-bottom: 8px; }
   .spelarrad input { flex: 1; min-width: 0; background: var(--yta2); border: 1px solid var(--kant); border-radius: 12px; padding: 14px; font-size: 1.05rem; }
+  .spelarrad .alderknapp { flex: none; width: 104px; border-radius: 12px; background: var(--yta2); border: 1px solid var(--kant);
+    font-weight: 900; font-size: 1.1rem; color: var(--text); }
+  .spelarrad .alderknapp.barn { color: var(--gul); border-color: var(--gul); background: rgba(255, 210, 63, 0.1); }
+
+  /* Ålderhjul */
+  .hjul-bakgrund { position: fixed; inset: 0; z-index: 50; background: rgba(8, 4, 18, 0.65); display: flex; align-items: flex-end; justify-content: center; animation: tona 0.2s ease-out; }
+  .hjul-ark { width: 100%; max-width: 520px; border-radius: 28px 28px 0 0; border: 1px solid var(--kant); border-bottom: 0;
+    background: radial-gradient(circle at 20% 0%, #4a2170 0, transparent 55%), radial-gradient(circle at 100% 60%, #5e1d41 0, transparent 50%), var(--yta);
+    padding: 10px 16px calc(18px + env(safe-area-inset-bottom)); animation: upp 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.1); }
+  .hjul-handtag { width: 44px; height: 5px; border-radius: 3px; background: var(--kant); margin: 0 auto 10px; }
+  .hjul-rubrik { text-align: center; font-weight: 900; font-size: 1.4rem; margin: 0 0 4px;
+    background: linear-gradient(90deg, var(--gul), var(--accent2), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hjul-ram { position: relative; height: 340px; margin: 4px 0 6px; }
+  .hjul-band { position: absolute; left: 6px; right: 6px; top: 136px; height: 68px; border-radius: 20px; pointer-events: none;
+    background: linear-gradient(90deg, rgba(255,210,63,0.16), rgba(255,79,139,0.2)); border: 2px solid var(--accent); box-shadow: 0 0 30px -8px var(--accent); }
+  .hjul-lista { position: relative; height: 100%; overflow-y: scroll; scroll-snap-type: y mandatory; padding: 136px 0; box-sizing: border-box;
+    -webkit-mask-image: linear-gradient(transparent 0, #000 32%, #000 68%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 32%, #000 68%, transparent 100%);
+    scrollbar-width: none; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .hjul-lista::-webkit-scrollbar { display: none; }
+  .hjul-rad { height: 68px; scroll-snap-align: center; display: flex; align-items: baseline; justify-content: center; gap: 8px;
+    font-size: 3.2rem; font-weight: 900; line-height: 68px; font-variant-numeric: tabular-nums; color: var(--c); cursor: pointer; will-change: transform, opacity; }
+  .hjul-rad small { font-size: 1.2rem; font-weight: 800; opacity: 0.85; }
+  .hjul-rad.vuxen { font-size: 2.4rem; }
+  .hjul-niva { text-align: center; color: var(--dim); min-height: 2.8em; font-size: 0.95rem; line-height: 1.4; margin-bottom: 10px; }
+  @keyframes tona { from { opacity: 0; } }
+  @keyframes upp { from { transform: translateY(100%); } }
   .spelarrad select.alder { flex: none; width: 104px; background: var(--yta2); border: 1px solid var(--kant); border-radius: 12px; padding: 0 12px;
     font: inherit; font-size: 1.05rem; color: var(--text); -webkit-appearance: none; appearance: none; text-align: center; text-align-last: center; }
   .spelarniva { color: var(--dim); font-size: 0.85rem; margin: -2px 0 10px 4px; }
@@ -592,10 +618,7 @@
     const spelarrader = inst.namn.map((n, i) => `
       <div class="spelarrad">
         <input type="text" maxlength="20" placeholder="Spelare ${i + 1}" value="${esc(n)}" data-namn="${i}" autocomplete="off">
-        <select class="alder" data-alder="${i}" aria-label="Ålder">
-          ${Array.from({ length: 18 }, (_, a) => `<option value="${a}" ${String(inst.alder[i]) === String(a) ? 'selected' : ''}>${a} år</option>`).join('')}
-          <option value="" ${inst.alder[i] === '' || inst.alder[i] == null ? 'selected' : ''}>Vuxen</option>
-        </select>
+        <button class="alderknapp ${inst.alder[i] ? 'barn' : ''}" data-action="oppnaAlder" data-i="${i}" aria-label="Välj ålder">${inst.alder[i] ? esc(inst.alder[i]) + ' år' : 'Vuxen'}</button>
         ${inst.namn.length > 1 ? `<button data-action="taBortSpelare" data-i="${i}" aria-label="Ta bort">×</button>` : ''}
       </div>
       <div class="spelarniva" id="niva${i}">${esc(nivaText(inst.alder[i]))}</div>`).join('');
@@ -658,6 +681,76 @@
       </details>
       <div class="fot">Ljudklipp från Deezer · Endast för privat bruk</div>`;
   }
+
+  // ---------- Ålderhjul ----------
+  const ALDERVAL = Array.from({ length: 18 }, (_, a) => String(a)).concat(['']);
+  const HJULFARGER = ['#ffd23f', '#ff8a3d', '#ff4f8b', '#c86bff', '#5aa9ff', '#3ddc97'];
+  const RADHOJD = 68;
+  function oppnaAlder(i) {
+    stangAlder();
+    const namn = (inst.namn[i] || '').trim() || 'Spelare ' + (i + 1);
+    const start = Math.max(0, ALDERVAL.indexOf(inst.alder[i] || ''));
+    const bak = document.createElement('div');
+    bak.className = 'hjul-bakgrund'; bak.id = 'hjul';
+    bak.innerHTML = `
+      <div class="hjul-ark" role="dialog" aria-label="Välj ålder">
+        <div class="hjul-handtag"></div>
+        <div class="hjul-rubrik">Hur gammal är ${esc(namn)}?</div>
+        <div class="hjul-ram">
+          <div class="hjul-band"></div>
+          <div class="hjul-lista" tabindex="0">
+            ${ALDERVAL.map((a, k) => a === ''
+              ? `<div class="hjul-rad vuxen" data-k="${k}" style="--c:${HJULFARGER[k % HJULFARGER.length]}">Vuxen</div>`
+              : `<div class="hjul-rad" data-k="${k}" style="--c:${HJULFARGER[k % HJULFARGER.length]}">${a}<small>år</small></div>`).join('')}
+          </div>
+        </div>
+        <div class="hjul-niva" id="hjulNiva"></div>
+        <button class="knapp" data-hjul="klar">Klar</button>
+      </div>`;
+    document.body.appendChild(bak);
+    document.body.style.overflow = 'hidden';
+    const lista = bak.querySelector('.hjul-lista');
+    const rader = Array.from(lista.children);
+    const niva = bak.querySelector('#hjulNiva');
+    let valt = start, ram = 0;
+    const uppdatera = () => {
+      ram = 0;
+      const pos = lista.scrollTop / RADHOJD;
+      valt = Math.max(0, Math.min(ALDERVAL.length - 1, Math.round(pos)));
+      rader.forEach((rad, k) => {
+        const d = Math.min(Math.abs(k - pos), 3);
+        rad.style.transform = `scale(${1 - d * 0.2})`;
+        rad.style.opacity = String(1 - d * 0.28);
+      });
+      niva.textContent = nivaText(ALDERVAL[valt]);
+    };
+    lista.addEventListener('scroll', () => { if (!ram) ram = requestAnimationFrame(uppdatera); }, { passive: true });
+    lista.addEventListener('click', e => {
+      const rad = e.target.closest('.hjul-rad');
+      if (rad) lista.scrollTo({ top: +rad.dataset.k * RADHOJD, behavior: 'smooth' });
+    });
+    lista.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const k = Math.max(0, Math.min(ALDERVAL.length - 1, valt + (e.key === 'ArrowDown' ? 1 : -1)));
+        lista.scrollTo({ top: k * RADHOJD, behavior: 'smooth' });
+      } else if (e.key === 'Enter') klar();
+    });
+    const klar = () => { inst.alder[i] = ALDERVAL[valt]; sparaInst(); stangAlder(); render(); };
+    bak.addEventListener('click', e => {
+      if (e.target === bak) stangAlder();
+      else if (e.target.closest('[data-hjul="klar"]')) klar();
+    });
+    lista.scrollTop = start * RADHOJD;
+    uppdatera();
+    requestAnimationFrame(() => { lista.scrollTop = start * RADHOJD; uppdatera(); lista.focus({ preventScroll: true }); });
+  }
+  function stangAlder() {
+    const h = document.getElementById('hjul');
+    if (h) h.remove();
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') stangAlder(); });
 
   function vyKnappsats() {
     const aktiv = fas === 'lyssna';
@@ -899,7 +992,7 @@
     const a = el.getAttribute('data-action');
     switch (a) {
       case 'laggTillSpelare': inst.namn.push(''); inst.alder.push(''); sparaInst(); render(); break;
-      case 'taBortSpelare': inst.namn.splice(+el.dataset.i, 1); inst.alder.splice(+el.dataset.i, 1); sparaInst(); render(); break;
+      case 'taBortSpelare': stangAlder(); inst.namn.splice(+el.dataset.i, 1); inst.alder.splice(+el.dataset.i, 1); sparaInst(); render(); break;
       case 'valjKategori': inst.kategori = el.dataset.id; sparaInst(); render(); break;
       case 'valjMal': inst.mal = +el.dataset.m; sparaInst(); render(); break;
       case 'valjInst': inst[el.dataset.k] = el.dataset.v === '1'; sparaInst(); render(); break;
@@ -917,6 +1010,7 @@
       case 'siffra': tryckSiffra(el.dataset.s); break;
       case 'las': lasArtal(); break;
       case 'visaSvar': visaSvaret(); break;
+      case 'oppnaAlder': oppnaAlder(+el.dataset.i); break;
       case 'alt': valjAlternativ(el.dataset.typ, el.dataset.i); break;
       case 'valjBarnSvar': inst.barnSvar = el.dataset.v; sparaInst(); render(); break;
       case 'svar': if (resultat) { resultat[el.dataset.k] = el.dataset.v === '1'; render(); } break;
