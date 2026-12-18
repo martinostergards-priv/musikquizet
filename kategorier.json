@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "kategorier": [
+    { "id": "ar_2000_framat", "namn": "År 2000 och framåt", "beskrivning": "Låtar utgivna 2000 eller senare", "låtar": [] },
+    { "id": "ar_2000_bakat", "namn": "År 2000 och bakåt", "beskrivning": "Låtar utgivna 2000 eller tidigare", "låtar": [] },
+    { "id": "pop", "namn": "Pop", "beskrivning": "Popmusik", "låtar": [] },
+    { "id": "svenska_klassiker", "namn": "Svenska klassiker", "beskrivning": "Klassiska svenska låtar", "låtar": [] },
+    { "id": "svensk_pop", "namn": "Svensk pop", "beskrivning": "Svensk popmusik", "låtar": [] },
+    { "id": "one_hit_wonders", "namn": "One-hit wonders", "beskrivning": "Artister med en enda stor hit", "låtar": [] },
+    { "id": "blandad", "namn": "Helt blandad", "beskrivning": "Låtar från alla kategorier", "låtar": [] }
+  ]
+}
