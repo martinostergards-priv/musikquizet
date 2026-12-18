@@ -15,7 +15,7 @@ Ett Hitster-inspirerat musikquiz för en telefon. Spelet använder Deezers ljudk
 - Bonuspoäng (väljs på startsidan): 1 för exakt rätt år, 1 för rätt artist och 1 för rätt låttitel. Artist och titel gissar man högt, och efter svaret svarar man Ja eller Nej på om man hade rätt. Bonuspoängen avgör inte vem som vinner.
 
 ## Barnläge
-Skriv ålder bredvid namnet. Utan ålder spelar man som vuxen (årtal).
+Välj ålder bredvid namnet: Vuxen eller 3–12 år. Vuxen gissar årtal.
 - Upp till 6 år: gissa låttiteln. Bara barnlåtar.
 - 7–9 år: gissa låttiteln, rätt artist ger 1 bonuspoäng. Barnlåtar och kända hits.
 - 10–12 år: både låttitel och artist måste vara rätt. Kända hits.

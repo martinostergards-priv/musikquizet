@@ -58,7 +58,8 @@
 
   .spelarrad { display: flex; gap: 8px; margin-bottom: 8px; }
   .spelarrad input { flex: 1; min-width: 0; background: var(--yta2); border: 1px solid var(--kant); border-radius: 12px; padding: 14px; font-size: 1.05rem; }
-  .spelarrad input.alder { flex: none; width: 84px; text-align: center; }
+  .spelarrad select.alder { flex: none; width: 104px; background: var(--yta2); border: 1px solid var(--kant); border-radius: 12px; padding: 0 12px;
+    font: inherit; font-size: 1.05rem; color: var(--text); -webkit-appearance: none; appearance: none; text-align: center; text-align-last: center; }
   .spelarniva { color: var(--dim); font-size: 0.85rem; margin: -2px 0 10px 4px; }
   .spelarrad button { width: 52px; border-radius: 12px; background: var(--yta2); border: 1px solid var(--kant); color: var(--dim); font-size: 1.3rem; }
 
@@ -360,6 +361,7 @@
   if (!Array.isArray(inst.alder)) inst.alder = [];
   while (inst.alder.length < inst.namn.length) inst.alder.push('');
   inst.alder.length = inst.namn.length;
+  inst.alder = inst.alder.map(a => nivaFor(a) === 'vuxen' ? '' : String(Math.max(3, parseInt(a, 10))));
   let vy = 'start';
   let spel = null;          // { spelare: [{namn, kort:[], bonus}], tur, kategori, mal, gissaLat, bonusAr, anvanda: [] }
   let fas = 'laddar';       // laddar | lyssna | avslojad | fel
@@ -588,7 +590,10 @@
     const spelarrader = inst.namn.map((n, i) => `
       <div class="spelarrad">
         <input type="text" maxlength="20" placeholder="Spelare ${i + 1}" value="${esc(n)}" data-namn="${i}" autocomplete="off">
-        <input class="alder" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="Ålder" value="${esc(inst.alder[i] || '')}" data-alder="${i}" autocomplete="off" aria-label="Ålder">
+        <select class="alder" data-alder="${i}" aria-label="Ålder">
+          <option value="" ${!inst.alder[i] ? 'selected' : ''}>Vuxen</option>
+          ${[3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(a => `<option value="${a}" ${String(inst.alder[i]) === String(a) ? 'selected' : ''}>${a} år</option>`).join('')}
+        </select>
         ${inst.namn.length > 1 ? `<button data-action="taBortSpelare" data-i="${i}" aria-label="Ta bort">×</button>` : ''}
       </div>
       <div class="spelarniva" id="niva${i}">${esc(NIVAER[nivaFor(inst.alder[i])].text)}</div>`).join('');
@@ -604,7 +609,7 @@
       ${sparat ? `<div class="panel"><button class="knapp" data-action="fortsatt">Fortsätt pågående spel</button></div>` : ''}
       <div class="panel">
         <h2>Spelare</h2>
-        <p class="regler" style="margin-bottom:10px">Skriv ålder för barn så anpassas spelet. Utan ålder spelar man som vuxen.</p>
+        <p class="regler" style="margin-bottom:10px">Välj ålder för barn så anpassas spelet. Vuxna väljer Vuxen.</p>
         ${spelarrader}
         ${inst.namn.length < 8 ? `<button class="lank" data-action="laggTillSpelare">+ Lägg till spelare</button>` : ''}
       </div>
