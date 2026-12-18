@@ -50,6 +50,9 @@ Obs: resultatet sparas per webbläsare och adress. Kör sidan på samma adress s
 - Mot varandra: först till 5, 8 eller 10 kort. Yngre behöver färre kort: 13–17 år 9 av 10, 7–12 år 7 av 10, 0–6 år 5 av 10.
 - Tillsammans (familjen mot musiken): alla korten räknas ihop. Når ni målet (10, 15 eller 20 kort) innan ni har gjort 5 fel vinner ni. Ingen bonuspoäng i det här läget.
 
+- Bara för kul: ingen vinner och inga poäng räknas. Spelarna turas om. Vuxna gissar årtal utan tidslinje och ser hur nära de var (Exakt rätt!, Nära! upp till 2 år ifrån, annars antal år ifrån). Barn och familjespel gissar titel och artist som vanligt. Man spelar tills man trycker Avsluta.
+  Läget väljs automatiskt när någon får åldern 0–6 år, med en tydlig text under Spelläge. Har man själv valt ett läge byts det inte.
+
 ## Publicera på GitHub Pages
 Ladda upp `index.html`, `latar.js`, `deezer.js`, `kontroll.html`, `manifest.webmanifest`, `favicon.png` och `icon-*.png` till samma mapp i repot. På iPhone: öppna sidan i Safari, tryck Dela och Lägg till på hemskärmen, så får spelet appikonen. Sidan blir offentlig, så sprid inte länken utanför familjen och vännerna (Deezers villkor gäller privat bruk).
 
