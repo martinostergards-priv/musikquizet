@@ -77,7 +77,10 @@
   const SAMTIDIGA = 2;         // Deezer tillåter ungefär 50 anrop per 5 sekunder
   const PAUS_MS = 400;
 
-  const LATAR = (window.LATAR || []).map(([artist, titel, ar]) => ({ id: artist + '|' + titel, artist, titel, ar }));
+  const LATAR = (window.LATAR || []).map(([artist, titel, ar, taggar]) => {
+    const tg = new Set(String(taggar || '').split(/\s+/).filter(Boolean));
+    return { id: artist + '|' + titel, artist, titel, ar, trad: tg.has('trad'), sok: window.MQDeezer.sokTillagg(tg) };
+  });
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const vanta = ms => new Promise(r => setTimeout(r, ms));

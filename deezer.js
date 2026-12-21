@@ -25,6 +25,8 @@
 
   // Poäng för hur väl en träff hos Deezer stämmer med låten i listan. -1 = inte samma låt.
   const arTrad = lat => lat.trad || lat.artist === 'Traditionell';
+  // Extra sökord för sånger som söks på titel: jul eller svenska versionen
+  const sokTillagg = tg => tg.has('svjul') ? ' jul' : (tg.has('svdisney') || (tg.has('sv') && tg.has('film'))) ? ' svenska' : '';
   function poang(tr, lat) {
     if (!tr || !tr.preview || !tr.artist) return -1;
     const a = norm(tr.artist.name), qa = norm(huvudartist(lat.artist));
@@ -57,7 +59,7 @@
   // Söker låten. Svarar med { preview, omslag, poang, artist, titel } eller null. Kastar 'natverk' om Deezer inte svarar alls.
   async function hitta(lat, ms) {
     const artist = huvudartist(lat.artist), titel = rensaTitel(lat.titel) || lat.titel;
-    const fragor = arTrad(lat) ? ['track:"' + titel + '"', titel + ' jul']
+    const fragor = arTrad(lat) ? ['track:"' + titel + '"' + (lat.sok ? ' ' + lat.sok.trim() : ''), 'track:"' + titel + '"', titel + (lat.sok || '')]
       : ['artist:"' + artist + '" track:"' + titel + '"', artist + ' ' + titel];
     let natverksfel = 0;
     for (const q of fragor) {
@@ -82,5 +84,5 @@
   function hamtaSaknade() { try { return new Set(JSON.parse(localStorage.getItem(N_SAKNAS) || '[]')); } catch (e) { return new Set(); } }
   function sparaSaknade(set) { try { localStorage.setItem(N_SAKNAS, JSON.stringify([...set])); } catch (e) {} }
 
-  window.MQDeezer = { jsonp, hitta, poang, norm, hamtaSaknade, sparaSaknade };
+  window.MQDeezer = { jsonp, hitta, poang, norm, hamtaSaknade, sparaSaknade, sokTillagg };
 })();

@@ -48,6 +48,17 @@ Varje låt har k3 (nästan alla kan den), k2 (känd) eller k1 (mindre känd).
 Öppna `kontroll.html` (länk finns under Inställningar). Den söker efter alla låtar hos Deezer, ungefär 7 minuter. Låtar som saknas sparas i webbläsaren och spelet hoppar över dem. Med Kopiera listan kan listan klistras in i chatten för att rättas.
 Obs: resultatet sparas per webbläsare och adress. Kör sidan på samma adress som du spelar på (t.ex. GitHub Pages i telefonen).
 
+## Svenska låtar med barn
+När barn är med gäller i alla kategorier: 0–6 år får i stort sett bara låtar på svenska, 7–9 år ungefär 6 av 10 och 10–12 år ungefär 4 av 10 (taggen sv). Har kategorin för få svenska låtar hämtas svenska barnlåtar utanför kategorin. Nya Mello-låtar, barnvisor och Disney på svenska får extra stor plats. Vuxna i familjespel får ungefär 3 av 4 på svenska.
+Amerikanska barnlåtar (t.ex. Happy, Baby Shark, Y.M.C.A.) går inte till barn.
+För Disney, Pokémon, barnvisor och julsånger frågar spelet bara efter titeln, eftersom ingen kan artisten. Barn får svenska barnvisor och Disney på svenska, aldrig Disney på engelska (taggen disneyeng). I Jul får barnen svenska julsånger så länge det finns kvar.
+Barnvisorna och de svenska Disney-låtarna söks på titeln hos Deezer – kör kontrollsidan för att se vilka som hittas.
+
+## Under spelet
+- Vid frågorna står vad som krävs för kortet (t.ex. "Rätt låttitel ger kortet. Rätt artist ger en bonuspoäng.").
+- Kortet läggs i listan direkt när svaret är rätt, och efter svaret står t.ex. "Ebbe har nu 3 av 5 kort".
+- Vid fel står varför: "Låttiteln var fel", "Artisten var fel" eller "Året hamnade på fel plats i din tidslinje".
+
 ## Turordning
 Den som står först i spelarlistan börjar, sedan går turen nedåt. Pilen till vänster om namnet flyttar en spelare uppåt.
 
@@ -59,7 +70,7 @@ Julsånger spelas i andra kategorier bara i november och december.
 Om ett spel är sparat visar startsidan bara Fortsätt pågående spel och Avsluta pågående spel. Avsluta raderar det sparade spelet och visar den vanliga startsidan.
 
 ## Spellägen
-- Mot varandra: först till 5, 8 eller 10 kort. Yngre behöver färre kort: 13–17 år 9 av 10, 7–12 år 7 av 10, 0–6 år 5 av 10.
+- Mot varandra: först till 5, 8 eller 10 kort. Samma mål för alla, oavsett ålder.
 - Tillsammans (familjen mot musiken): alla kort räknas ihop och ni spelar tills ni når målet (10, 15 eller 20 kort). Det syns inte vem som missar. Slutskärmen visar hur många låtar det tog, och rekordet (färst låtar) sparas per mål.
 
 - Bara för kul: ingen vinner och inga poäng räknas. Spelarna turas om. Vuxna gissar årtal utan tidslinje och ser hur nära de var (Exakt rätt!, Nära! upp till 2 år ifrån, annars antal år ifrån). Barn och familjespel gissar titel och artist som vanligt. Man spelar tills man trycker Avsluta.
@@ -77,4 +88,4 @@ Taggar skrivs med mellanslag, t.ex. "pop party k3". Se listan överst i latar.js
 Låtar som bara har taggen barn spelas inte för vuxna.
 
 ## Låtlistan
-2 011 låtar (december 2026). Ungefär 120 kB, och GitHub Pages skickar den komprimerad (ungefär 36 kB).
+2 047 låtar (december 2026). Ungefär 120 kB, och GitHub Pages skickar den komprimerad (ungefär 36 kB).
