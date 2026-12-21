@@ -51,7 +51,6 @@ window.LATAR = [
   ["Cliff Edwards", "When You Wish Upon a Star", 1940, "barn k3 disneyeng"],
   ["Traditionell", "Tre pepparkaksgubbar", 1940, "jul barn svjul trad k3 sv"],
   ["Traditionell", "Musevisan", 1940, "jul barn svjul trad k3 sv"],
-  ["Traditionell", "Ser du stjärnan i det blå", 1940, "jul barn svjul trad k3 sv"],
   ["Bing Crosby", "White Christmas", 1942, "pop jul k3"],
   ["Nat King Cole", "The Christmas Song", 1946, "pop jul k2"],
   ["Gene Autry", "Here Comes Santa Claus", 1947, "pop jul k1"],

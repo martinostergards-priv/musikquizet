@@ -187,7 +187,13 @@
   .kort .info { min-width: 0; }
   .kort .t { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .kort .a { opacity: 0.85; font-size: 0.88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .kort.ny { outline: 3px solid var(--gron); outline-offset: 2px; animation: pop 0.4s ease-out; }
+  .kort { position: relative; overflow: hidden; }
+  .kort.ny { outline: 3px solid var(--gul); outline-offset: 2px; box-shadow: 0 0 22px -4px var(--gul); }
+  .kort.ny.anim { animation: inglid 0.75s cubic-bezier(0.2, 0.9, 0.3, 1.25); }
+  .kort.ny.anim::after { content: ""; position: absolute; top: 0; bottom: 0; width: 45%; left: -60%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,0.55), transparent); animation: glans 1.1s 0.45s ease-out forwards; }
+  @keyframes inglid { 0% { transform: translateY(-24px) scale(0.6); opacity: 0; } 60% { transform: translateY(3px) scale(1.06); opacity: 1; } 100% { transform: none; } }
+  @keyframes glans { to { left: 120%; } }
   @keyframes pop { from { transform: scale(0.9); opacity: 0; } to { transform: none; opacity: 1; } }
   .markor { border-radius: 12px; padding: 11px 14px; font-weight: 800; text-align: center; border: 2px dashed var(--gul); color: var(--gul); }
   .markor.fel { border-style: solid; border-color: var(--rod); color: var(--rod); }
@@ -329,9 +335,16 @@
   .spelarrad .flytta:disabled { opacity: 0.25; }
   #visaSvarKnapp.sek { background: var(--yta2); color: var(--dim); box-shadow: none; border: 1px solid var(--kant); }
 
-  .krav { margin: 10px 0 8px; padding: 8px 12px; border-radius: 12px; background: rgba(255, 210, 63, 0.1); border: 1px solid rgba(255, 210, 63, 0.5); color: var(--gul); font-size: 0.92rem; font-weight: 700; line-height: 1.35; }
+  .krav { margin: 10px 2px 8px; color: var(--text); font-size: 0.92rem; font-weight: 700; line-height: 1.35; }
   .stallningsrad { margin-top: 6px; font-size: 0.92rem; font-weight: 700; color: var(--text); opacity: 0.9; }
   .domtext .stallningsrad { color: inherit; }
+
+  .senast { text-align: center; color: var(--dim); font-size: 0.9rem; margin: -2px 0 2px; }
+  .domrad { margin: 2px 4px 12px; text-align: center; font-size: 1rem; line-height: 1.45; color: var(--dim); }
+  .domrad b { font-weight: 900; font-size: 1.1rem; }
+  .domrad.ratt b { color: var(--gron); }
+  .domrad.fel b { color: var(--rod); }
+  .domrad span { display: block; color: var(--text); font-weight: 700; margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -585,7 +598,20 @@
   // Låtar utan ljudklipp: från kontrollsidan och från den här sessionen
   const saknas = window.MQDeezer ? window.MQDeezer.hamtaSaknade() : new Set();
 
-  function sparaSpel() { if (spel) lagring.spara(N_SPEL, spel); }
+  function sparaSpel() { if (spel) { spel.sparadTid = Date.now(); lagring.spara(N_SPEL, spel); } }
+  // "i dag kl. 10.42", "i går kl. 21.15" eller "måndag 21 december kl. 10.42"
+  function senastText(t) {
+    if (!t) return '';
+    const d = new Date(t), nu = new Date();
+    const dag = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+    const skillnad = Math.round((dag(nu) - dag(d)) / 86400000);
+    const kl = 'kl. ' + String(d.getHours()).padStart(2, '0') + '.' + String(d.getMinutes()).padStart(2, '0');
+    if (skillnad === 0) return 'i dag ' + kl;
+    if (skillnad === 1) return 'i går ' + kl;
+    const DAGAR = ['söndag', 'måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag'];
+    const MAN = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december'];
+    return `${DAGAR[d.getDay()]} ${d.getDate()} ${MAN[d.getMonth()]}${d.getFullYear() !== nu.getFullYear() ? ' ' + d.getFullYear() : ''} ${kl}`;
+  }
   function sparaInst() { lagring.spara(N_INST, inst); }
 
   // Håll skärmen tänd under spelet där webbläsaren stöder det
@@ -895,6 +921,7 @@
       <div class="logo"><img src="icon-192.png" alt=""><h1>Musikquizet</h1><p>Placera låten rätt i tiden</p></div>
       <div class="panel sparat">
         <button class="knapp" data-action="fortsatt">Fortsätt pågående spel</button>
+        ${sparat.sparadTid ? `<div class="senast">Senast spelat: ${senastText(sparat.sparadTid)}</div>` : ''}
         <button class="knapp sek avslutaknapp" data-action="avslutaSparat">Avsluta pågående spel</button>
       </div>
       <div class="fot">Ljudklipp från Deezer · Endast för privat bruk</div>`;
@@ -1147,7 +1174,6 @@
           <div class="titel">${esc(k.titel)}</div>
           <div class="artist">${esc(k.artist)}</div>
           <div class="gissat">Du gissade ${resultat.gissat}</div>
-          ${resultat.ratt ? `<div class="stallningsrad">${stallningText(sp)}</div>` : `<div class="stallningsrad">Året hamnade på fel plats i din tidslinje. ${stallningText(sp)}</div>`}
         </div>
       </div>`;
     {
@@ -1182,8 +1208,7 @@
       markorer.filter(m => m.plats === i).forEach(m => delar.push(m.html));
       const k = kort[i];
       if (k) {
-        const ny = fas === 'avslojad' && resultat && resultat.ratt && k.id === resultat.kort.id;
-        delar.push(`<div class="kort ${ny ? 'ny' : ''}" style="background:${farg(k.ar)}">
+        delar.push(`<div class="kort ${nyKlass(k)}" style="background:${farg(k.ar)}">
           <div class="ar">${k.ar}</div>
           <div class="info"><div class="t">${esc(k.titel)}</div><div class="a">${esc(k.artist)}</div></div></div>`);
       }
@@ -1195,7 +1220,7 @@
     return `<div class="alternativ">${lista.map((t, i) => {
       let klass = '', mark = '';
       if (ratt != null) {
-        if (t === ratt) { klass = 'rattsvar'; mark = 'Rätt svar'; }
+        if (t === ratt) { klass = 'rattsvar'; }
         else if (t === vald) { klass = 'felsvar'; mark = 'Ditt svar'; }
       } else if (t === vald) klass = 'vald';
       return `<button class="${klass}" data-action="alt" data-typ="${typ}" data-i="${i}" ${last ? 'disabled' : ''}>${mark ? `<span class="markering">${mark}</span>` : ''}${esc(t)}</button>`;
@@ -1245,20 +1270,6 @@
       const text = nyckel === 'svarTitel' ? `Visste ${esc(sp.namn)} vad låten heter?` : `Visste ${esc(sp.namn)} vem som sjunger?`;
       return `<div class="valrad"><div class="fragetext">${text}</div>${jaNej('svar', nyckel, resultat[nyckel])}</div>`;
     }).join('');
-    let dom = '';
-    if (!vantarPaSvar()) {
-      const ratt = barnRatt(sp);
-      const bonus = !tillsammans(spel) && sp.niva === 'mellan' && resultat.svarArtist ? ' Plus 1 bonuspoäng för artisten!' : '';
-      let varfor = '';
-      if (!ratt) {
-        if (resultat.svarTitel !== true) varfor = 'Låttiteln var fel.';
-        else varfor = 'Artisten var fel. För kortet behövs både titel och artist.';
-      }
-      dom = kul(spel)
-        ? `<div class="domtext ${ratt ? 'ratt' : 'fel'}">${ratt ? 'Rätt!' : 'Inte den här gången.'}</div>`
-        : `<div class="domtext ${ratt ? 'ratt' : 'fel'}">${ratt ? (tillsammans(spel) ? 'Rätt! Ett kort till er.' : 'Rätt! Kortet är ditt.') + bonus : 'Inget kort den här gången. ' + varfor + bonus}
-           <div class="stallningsrad">${stallningText(sp)}</div></div>`;
-    }
     return `
       ${resultat.alt ? '' : `<div class="resultat barn">
         ${k.omslag ? `<img src="${esc(k.omslag)}" alt="">` : ''}
@@ -1268,13 +1279,38 @@
         </div>
       </div>`}
       ${kravText(sp) ? `<div class="krav">${kravText(sp)}</div>` : ''}
-      <div class="bonusfragor" ${resultat.alt ? 'style="margin-top:0"' : ''}>${fragor}</div>
-      ${dom}`;
+      <div class="bonusfragor" ${resultat.alt ? 'style="margin-top:0"' : ''}>${fragor}</div>`;
+  }
+
+  // Raden under Nästa-knappen: hur det gick och hur många kort man har
+  function vyDomRad(sp) {
+    if (!resultat) return '';
+    if (resultat.barn) {
+      if (vantarPaSvar()) return '';
+      const ratt = barnRatt(sp);
+      if (kul(spel)) return `<div class="domrad ${ratt ? 'ratt' : 'fel'}"><b>${ratt ? 'Rätt!' : 'Inte den här gången.'}</b></div>`;
+      const bonus = !tillsammans(spel) && sp.niva === 'mellan' && resultat.svarArtist ? ' Plus 1 bonuspoäng för artisten!' : '';
+      const varfor = ratt ? '' : resultat.svarTitel !== true ? ' Låttiteln var fel.' : ' Artisten var fel, för kortet behövs både titel och artist.';
+      return `<div class="domrad ${ratt ? 'ratt' : 'fel'}"><b>${ratt ? (tillsammans(spel) ? 'Rätt! Ett kort till er.' : 'Rätt! Kortet är ditt.') : 'Inget kort den här gången.'}</b>${varfor}${bonus}
+        <span>${stallningText(sp)}</span></div>`;
+    }
+    if (resultat.kul) return '';
+    return `<div class="domrad ${resultat.ratt ? 'ratt' : 'fel'}">${resultat.ratt ? '' : '<b>Inget kort den här gången.</b> Året hamnade på fel plats i din tidslinje.'}
+      <span>${stallningText(sp)}</span></div>`;
+  }
+
+  // Nya kortet: markeras, och animeras bara första gången det visas
+  let animeradId = null;
+  function nyKlass(k) {
+    if (fas !== 'avslojad' || !resultat || k.id !== resultat.kort.id) return '';
+    const anim = animeradId !== k.id;
+    animeradId = k.id;
+    return anim ? 'ny anim' : 'ny';
   }
 
   function vyBarnKort(sp) {
     if (!sp.kort.length) return `<div class="tom">Inga kort än. Gissa rätt så får du ditt första!</div>`;
-    return sp.kort.map((k, i) => `<div class="kort" style="background:${farg(1960 + ((i * 17) % 65))}">
+    return sp.kort.map((k, i) => `<div class="kort ${vy === 'spel' ? nyKlass(k) : ''}" style="background:${farg(1960 + ((i * 17) % 65))}">
       <div class="nr">${i + 1}</div>
       <div class="info"><div class="t">${esc(k.titel)}</div><div class="a">${esc(k.artist)}</div></div></div>`).join('');
   }
@@ -1328,7 +1364,7 @@
         </div>
       </div>
       ${status && fas !== 'lyssna' ? `<div class="status">${status}</div>` : ''}
-      ${fas === 'avslojad' && resultat ? `<div class="panel">${resultat.barn ? vyBarnResultat(sp) : vyResultat(sp)}</div>${botten}` : ''}
+      ${fas === 'avslojad' && resultat ? `<div class="panel">${resultat.barn ? vyBarnResultat(sp) : vyResultat(sp)}</div>${botten}${vyDomRad(sp)}` : ''}
       ${(fas === 'lyssna' || fas === 'laddar') && !barn ? vyKnappsats() : ''}
       ${(fas === 'lyssna' || fas === 'laddar') && barn ? vyBarnLyssna(sp) : ''}
       ${fas === 'fel' ? botten : ''}
