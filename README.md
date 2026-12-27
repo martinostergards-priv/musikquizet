@@ -42,6 +42,10 @@ Bara vuxna: man gissar årtal och placerar i sin tidslinje som vanligt.
 Kategorier med färre än 40 låtar visas inte.
 Man kan välja flera kategorier samtidigt. Varje vald kategori får lika stor chans. "Helt blandad" går bara att kombinera med Din tonårsmusik.
 
+## Låt och artist eller årtal
+När bara vuxna spelar väljer ni på startsidan "Vad ska ni gissa?". Årtal är förvalt, men Låt och artist när Din tonårsmusik är vald.
+Låt och artist: man säger svaret högt, trycker Visa svaret och svarar Ja eller Nej. Rätt låttitel eller rätt artist ger kortet, båda rätt ger också en bonuspoäng. Korten samlas med omslag och årtal, det senaste överst, utan tidslinje. Spelet väljer kända låtar (k2–k3). Tillsammans-läget har egna rekord för Låt och artist.
+
 ## Din tonårsmusik
 Vuxna får låtar från åren då de var 13–19 (året minus åldern). Alla vuxna måste ange ålder: fältet blinkar och spelet startar inte förrän det är ifyllt. Åldern sparas till nästa gång. Tar låtarna slut vidgas åren lite i taget. 13–17 år får låtar från de senaste fem åren. Är någon 0–12 år måste en kategori till väljas, och barnen får bara låtar från den.
 
