@@ -15,6 +15,7 @@ Ett Hitster-inspirerat musikquiz för en telefon. Spelet använder Deezers ljudk
 - Hamnar årtalet på samma plats i tidslinjen som låtens riktiga år får man kortet. Den första låten ger alltid ett kort.
 - Målet är 5, 8 eller 10 kort. När någon når det får alla spela klart rundan. Går flera i mål i samma runda delar de på segern. Vid namnet syns "1 kvar!" och sedan "I mål", och sista rundan visas tydligt.
 - Bonuspoäng (väljs på startsidan): 1 för exakt rätt år, 1 för rätt artist och 1 för rätt låttitel. Artist och titel gissar man högt, och efter svaret svarar man Ja eller Nej på om man hade rätt. Bonuspoängen avgör inte vem som vinner. Knappen "Bonus: på/av" högst upp stänger av eller på gissa artist och titel; ändringen gäller senast från nästa låt och finns inte i familjespel.
+- Varje bonuspoäng flyger som "+1" från knappen till bonussiffran vid namnet, och siffran räknas upp när den landar.
 - När man skriver ett årtal flyger ett genomskinligt platshållarkort ner till sin plats i tidslinjen och skakar lite.
 
 ## Familjespel
@@ -25,7 +26,7 @@ Välj ålder bredvid namnet: 0–17 år eller Vuxen (förvalt).
 - 10–12 år: både låttitel och artist måste vara rätt. Kända hits.
 - 13–17 år: både låttitel och artist måste vara rätt. Nyare och kända låtar.
 - Vuxna: både låttitel och artist måste vara rätt. Alla låtar i kategorin.
-I familjespel visas bara kategorierna Helt blandad, Mello, Partyhits, Sommarhits, Film och TV, Svensk pop, Pop, One-hit wonders, Covers och Jul. Instrumentala låtar spelas inte i familjespel. Låtarna följer vald kategori.
+I familjespel visas bara kategorierna Helt blandad, Mello, Partyhits, Sommarhits, Film och TV, Svensk pop, Pop, Pudelrock, One-hit wonders, Covers, Din tonårsmusik och Jul. Instrumentala låtar spelas inte i familjespel. Låtarna följer vald kategori.
 Svarssätt väljs på startsidan: Fyra alternativ eller Säga högt (tryck Visa svaret och svara Ja eller Nej). Fyra alternativ gäller bara barn upp till 12 år, vuxna och 13–17 år säger alltid svaret högt.
 Med fyra alternativ visas frågorna om titel och artist samtidigt. Byt låt finns kvar även när svaret visas; då räknas ingenting.
 Barn får tidlösa barnlåtar (taggen barn) och låtar som kommit sedan de var ungefär 4 år, t.ex. en 8-åring låtar från 2022 och framåt. Väljer man Mello får barnen oftast (3 av 4) låtar från de senaste fem åren.
@@ -36,9 +37,16 @@ Bara vuxna: man gissar årtal och placerar i sin tidslinje som vanligt.
 - Årtionden: 60-talet, 70-talet, 80-talet, 90-talet, 00-talet, 10-talet, 20-talet (räknas fram ur årtalet)
 - Svenskt: Svensk pop, Svenska klassiker, Mello, Schlagerparty (schlager + Mello)
 - Stämning och sammanhang: Partyhits, Sommarhits, Guilty pleasures, Ballader, Film och TV, One-hit wonders, Covers, Jul (visas bara i november och december)
-- Genre: Pop, Rock, Hiphop och R&B
+- Genre: Pop, Rock, Pudelrock, Hiphop och R&B
+- Din tonårsmusik (se nedan)
 Kategorier med färre än 40 låtar visas inte.
-Man kan välja flera kategorier samtidigt. Varje vald kategori får lika stor chans. "Helt blandad" står ensam.
+Man kan välja flera kategorier samtidigt. Varje vald kategori får lika stor chans. "Helt blandad" går bara att kombinera med Din tonårsmusik.
+
+## Din tonårsmusik
+Vuxna får låtar från åren då de var 13–19 (året minus åldern). Alla vuxna måste ange ålder: fältet blinkar och spelet startar inte förrän det är ifyllt. Åldern sparas till nästa gång. Tar låtarna slut vidgas åren lite i taget. 13–17 år får låtar från de senaste fem åren. Är någon 0–12 år måste en kategori till väljas, och barnen får bara låtar från den.
+
+## Pudelrock
+Taggen pudel. 7–12 år får ungefär hälften kända pudelrocklåtar (k3) och hälften svenska barnlåtar, 0–6 år får barnlåtar och 13–17 år får k2–k3.
 
 ## Svenska artister och covers
 I blandade kategorier får vuxna och 13–17-åringar ungefär 6 av 10 låtar med svenska artister (taggen se). Covers har taggen cover och ett femte fält med originalet, som visas efter svaret. Årtalet är coverns.
@@ -93,4 +101,4 @@ Taggar skrivs med mellanslag, t.ex. "pop party k3". Se listan överst i latar.js
 Låtar som bara har taggen barn spelas inte för vuxna.
 
 ## Låtlistan
-2 464 låtar (december 2026), varav 763 med svenska artister. Årtalen för de nyaste tilläggen är skrivna ur minnet och kan behöva rättas.
+2 529 låtar (december 2026). Årtalen för de nyaste tilläggen är skrivna ur minnet och kan behöva rättas.
